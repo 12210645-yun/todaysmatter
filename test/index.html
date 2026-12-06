@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金日事宜 TODAY'S MATTER</title>
+<link rel="icon" href="assets/logo_stack.png">
+<link rel="stylesheet" href="fonts/css/zevheitc_n.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;font-family:'ZevHeiTC-N Web','Noto Sans TC',sans-serif;color:#000}
+a{color:#000}a:hover{color:#CCA250}
+*{box-sizing:border-box}
+button,input{font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes gooSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes gooPulse{from{transform:scale(.78)}to{transform:scale(1.18)}}
+@keyframes spinZ{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinYr{from{transform:rotateY(360deg)}to{transform:rotateY(0deg)}}
+@keyframes mqUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes btnPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% - .5cqw),-50%)}75%{transform:translate(calc(-50% + .5cqw),-50%)}}
+.scr{animation:rise .7s ease both}
+.fade{animation:fadeIn .6s ease both}
+.enter{opacity:0;animation:fadeIn .5s ease 1.84s forwards, blink 2.2s ease-in-out 2.39s infinite}
+.ring3d{transform-style:preserve-3d;animation:spinYr 40s linear infinite;will-change:transform}
+.mqUp{animation:mqUp 36s linear infinite;will-change:transform}
+.mqDown{animation:mqUp 36s linear infinite reverse;will-change:transform}
+.spin{animation:spinZ 2.4s linear infinite}
+.spinSlow{animation:spinZ 12s linear infinite}
+.hot{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.hot:hover,.hot:focus-visible{transform:scale(1.08);outline:none}
+.pill-in::placeholder{color:#8a8a8a}
+.pill-in:focus{outline:none}
+.pillErr{animation:shake .35s ease 2}
+.chip{border:0;border-radius:999px;background:#CCA250;color:#fff;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.chip:hover,.chip:focus-visible,.chip.on{background:#fff;color:#000;outline:none;transform:translateY(-.15cqw)}
+.navb{position:relative;display:block;padding:0;border:0;background:transparent;cursor:pointer}
+.navb:hover svg,.navb:focus-visible svg{transform:rotate(-4deg)}
+.navb svg{transition:transform .25s ease}
+.navb:focus-visible{outline:none}
+@keyframes zoomGot{0%{transform:scale(1)}100%{transform:scale(90)}}
+.zoomGot{animation:zoomGot 1.35s cubic-bezier(.75,0,.85,.35) forwards}
+@keyframes whiteIn{0%,45%{opacity:0}100%{opacity:1}}
+.whiteIn{animation:whiteIn 1.35s ease-in forwards}
+@keyframes fadeOutK{to{opacity:0}}
+.dotsAway{animation:fadeOutK .35s ease forwards}
+@keyframes orbit{from{transform:rotate(0deg) translateX(2.4cqw) rotate(0deg)}to{transform:rotate(360deg) translateX(2.4cqw) rotate(-360deg)}}
+@keyframes tap{0%,100%{transform:translate(1.4cqw,1.4cqw)}45%,55%{transform:translate(0,0) scale(.92)}}
+@keyframes sweep{0%,100%{transform:translateX(-2.2cqw)}50%{transform:translateX(2.2cqw)}}
+.hOrbit{animation:orbit 2.2s linear infinite}
+.hTap{animation:tap 1.6s ease-in-out infinite}
+.hSweep{animation:sweep 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.doneBtn{animation:btnPop .5s cubic-bezier(.3,1.5,.5,1) both}
+.doneBtn:hover .doneCore,.doneBtn:focus-visible .doneCore{background:#CCA250;color:#000}
+.doneBtn:focus-visible{outline:none}
+.card-row{transition:background .2s}
+.card-row:hover{background:rgba(255,255,255,.06)}
+.go{border:1.5px solid #CCA250;background:transparent;color:#CCA250;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.go:hover,.go:focus-visible{background:#CCA250;color:#000;outline:none}
+.btnK{border:1.5px solid #000;background:#fff;color:#000;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.btnK:hover,.btnK:focus-visible{background:#000;color:#fff;outline:none}
+.veil{position:fixed;inset:0;z-index:80;pointer-events:none;transition:opacity .42s ease}
+@media (prefers-reduced-motion: reduce){.ring3d,.mqUp,.mqDown,.spin,.spinSlow,.hOrbit,.hTap,.hSweep{animation:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="position: relative; min-height: 100vh; width: 100%; overflow: hidden; background: {{bg}}; font-family: 'ZevHeiTC-N Web', 'Noto Sans TC', sans-serif">
+
+<!-- ============ 00 進場：線條組成 logo（白底黑字） ============ -->
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+<section style="position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6vh; background: #FFFFFF">
+  <div style="position: relative; width: min(62vw, 980px); aspect-ratio: 2367 / 942">
+    <svg viewBox="0 0 2367 942" role="img" aria-label="金日事宜 TODAY'S MATTER" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <defs>
+        <mask id="logoStrokeMaskV2" maskUnits="userSpaceOnUse" x="0" y="0" width="2367" height="942">
+          <rect x="0" y="0" width="2367" height="942" fill="#000"></rect>
+          <rect x="0" y="0" width="2367" height="942" fill="#000"></rect>
+          <path d="M341 4 C332 12 307 45 290 52 C273 59 262 44 240 44 C218 44 185 46 160 55 C135 64 111 82 92 100 C73 118 57 140 45 162 C33 184 24 213 22 232 C20 251 27 271 36 276 C45 281 59 275 78 262 C97 249 126 222 150 200 C174 178 195 154 220 130 C245 106 288 69 301 57" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:865 945;stroke-dashoffset:865;animation:draw 0.090s cubic-bezier(.45,0,.3,1) 0.120s forwards"></path>
+          <path d="M263 68 C274 75 310 96 330 112 C350 128 360 146 380 165 C400 184 418 205 450 225 C482 245 551 273 571 283" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:399 479;stroke-dashoffset:399;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.222s forwards"></path>
+          <path d="M159 278 L421 278" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:276 356;stroke-dashoffset:276;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.294s forwards"></path>
+          <path d="M66 388 L246 388" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:191 271;stroke-dashoffset:191;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.366s forwards"></path>
+          <path d="M332 389 L512 384" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:191 271;stroke-dashoffset:191;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.438s forwards"></path>
+          <path d="M288 276 L288 654" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:397 477;stroke-dashoffset:397;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.510s forwards"></path>
+          <path d="M139 473 L207 624" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:176 256;stroke-dashoffset:176;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.582s forwards"></path>
+          <path d="M447 467 L371 623" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:184 264;stroke-dashoffset:184;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.654s forwards"></path>
+          <path d="M36 690 L544 688" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:532 612;stroke-dashoffset:532;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.726s forwards"></path>
+          <path d="M680 4 L680 718" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:747 827;stroke-dashoffset:747;animation:draw 0.078s cubic-bezier(.45,0,.3,1) 0.426s forwards"></path>
+          <path d="M736 80 L1004 80" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:283 363;stroke-dashoffset:283;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.516s forwards"></path>
+          <path d="M1055 4 L1055 716" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:744 824;stroke-dashoffset:744;animation:draw 0.078s cubic-bezier(.45,0,.3,1) 0.588s forwards"></path>
+          <path d="M734 388 L1006 388" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:287 367;stroke-dashoffset:287;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.684s forwards"></path>
+          <path d="M736 692 L1004 692" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:283 363;stroke-dashoffset:283;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.756s forwards"></path>
+          <path d="M1174 78 L1731 75" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:583 663;stroke-dashoffset:583;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.606s forwards"></path>
+          <path d="M1258 144 L1258 331" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:198 278;stroke-dashoffset:198;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.678s forwards"></path>
+          <path d="M1304 183 L1601 183" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:313 393;stroke-dashoffset:313;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.750s forwards"></path>
+          <path d="M1645 144 L1645 331" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:198 278;stroke-dashoffset:198;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.822s forwards"></path>
+          <path d="M1304 287 L1601 287" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:313 393;stroke-dashoffset:313;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.894s forwards"></path>
+          <path d="M1224 392 C1257 392 1374 391 1420 389 C1466 387 1476 382 1500 381 C1524 380 1546 382 1565 386 C1584 390 1596 395 1615 404 C1634 413 1667 435 1677 441" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:490 570;stroke-dashoffset:490;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.966s forwards"></path>
+          <path d="M1170 477 L1748 475" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:605 685;stroke-dashoffset:605;animation:draw 0.066s cubic-bezier(.45,0,.3,1) 1.038s forwards"></path>
+          <path d="M1224 574 C1257 574 1374 574 1420 577 C1466 580 1476 593 1500 595 C1524 597 1545 595 1565 590 C1585 585 1601 578 1620 563 C1639 548 1668 513 1678 503" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:511 591;stroke-dashoffset:511;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 1.116s forwards"></path>
+          <path d="M1452 -4 C1452 106 1454 539 1452 655 C1450 771 1448 684 1440 692 C1432 700 1427 701 1405 702 C1383 703 1325 700 1309 699" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:868 948;stroke-dashoffset:868;animation:draw 0.090s cubic-bezier(.45,0,.3,1) 1.188s forwards"></path>
+          <path d="M2081 -8 L2081 70" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:85 165;stroke-dashoffset:85;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.918s forwards"></path>
+          <path d="M1879 223 C1870 212 1836 178 1826 160 C1816 142 1815 130 1818 118 C1821 106 1830 96 1845 88 C1860 80 1899 75 1910 72" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:246 326;stroke-dashoffset:246;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 0.990s forwards"></path>
+          <path d="M1859 77 C1930 77 2207 74 2285 77 C2363 80 2318 84 2328 92 C2338 100 2342 113 2342 125 C2342 137 2335 149 2325 165 C2315 181 2289 212 2282 221" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:650 730;stroke-dashoffset:650;animation:draw 0.072s cubic-bezier(.45,0,.3,1) 1.062s forwards"></path>
+          <path d="M1960 142 L1960 714" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:599 679;stroke-dashoffset:599;animation:draw 0.066s cubic-bezier(.45,0,.3,1) 1.140s forwards"></path>
+          <path d="M2208 142 L2208 714" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:599 679;stroke-dashoffset:599;animation:draw 0.066s cubic-bezier(.45,0,.3,1) 1.218s forwards"></path>
+          <path d="M2004 265 L2161 265" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:167 247;stroke-dashoffset:167;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 1.296s forwards"></path>
+          <path d="M2004 386 L2161 386" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:167 247;stroke-dashoffset:167;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 1.368s forwards"></path>
+          <path d="M2004 507 L2161 507" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:167 247;stroke-dashoffset:167;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 1.440s forwards"></path>
+          <path d="M1786 688 L2361 686" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:602 682;stroke-dashoffset:602;animation:draw 0.066s cubic-bezier(.45,0,.3,1) 1.512s forwards"></path>
+          <path d="M191 806 L217 789 L281 789" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:103 183;stroke-dashoffset:103;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.374s forwards"></path>
+          <path d="M264 772 L264 921 L254 941" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:182 262;stroke-dashoffset:182;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.380s forwards"></path>
+          <path d="M247 789 L314 789 L334 777" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:98 178;stroke-dashoffset:98;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.386s forwards"></path>
+          <path d="M368 897 L361 866 L361 849 L367 820 L376 806 L390 794 L408 787 L425 785 L451 788 L466 795 L480 809 L485 817 L490 832 L492 849 L490 876 L487 887 L480 901 L474 909 L465 916 L451 922 L434 925 L408 924 L395 920 L385 914 L372 901 L365 887 L362 861" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:497 577;stroke-dashoffset:497;animation:draw 0.072s cubic-bezier(.45,0,.3,1) 1.404s forwards"></path>
+          <path d="M661 841 L655 816 L649 805 L633 792 L616 787 L594 785 L554 787 L552 789 L552 923 L562 925 L611 924 L627 920 L641 912 L647 906 L655 892 L660 873 L661 844 L653 806" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:503 583;stroke-dashoffset:503;animation:draw 0.072s cubic-bezier(.45,0,.3,1) 1.434s forwards"></path>
+          <path d="M734 871 L714 888 L694 943" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:92 172;stroke-dashoffset:92;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.446s forwards"></path>
+          <path d="M708 869 L723 884 L773 884 L816 881" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:123 203;stroke-dashoffset:123;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.452s forwards"></path>
+          <path d="M719 899 L724 858 L748 791 L753 788 L764 786 L772 792 L796 858 L801 899" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:265 345;stroke-dashoffset:265;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.452s forwards"></path>
+          <path d="M785 872 L806 886 L819 924 L823 928 L855 944" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:115 195;stroke-dashoffset:115;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.458s forwards"></path>
+          <path d="M819 770 L853 785 L896 860 L923 875" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:165 245;stroke-dashoffset:165;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.464s forwards"></path>
+          <path d="M907 849 L907 921 L897 941" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:102 182;stroke-dashoffset:102;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.470s forwards"></path>
+          <path d="M994 770 L963 783 L960 786 L920 858 L893 876" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:163 243;stroke-dashoffset:163;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.476s forwards"></path>
+          <path d="M997 770 L1012 785 L1012 819 L1002 839" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:85 165;stroke-dashoffset:85;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.488s forwards"></path>
+          <path d="M1166 794 L1118 784 L1099 785 L1082 790 L1074 797 L1070 804 L1068 826 L1069 832 L1073 839 L1082 846 L1102 853 L1132 860 L1143 865 L1152 874 L1154 896 L1149 913 L1143 919 L1131 924 L1117 926 L1095 926 L1081 924 L1065 919 L1050 889" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:410 490;stroke-dashoffset:410;animation:draw 0.060s cubic-bezier(.45,0,.3,1) 1.500s forwards"></path>
+          <path d="M1310 787 L1287 795 L1283 799 L1273 925 L1255 934" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:188 268;stroke-dashoffset:188;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.524s forwards"></path>
+          <path d="M1279 784 L1304 799 L1307 803 L1340 906 L1365 923" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:183 263;stroke-dashoffset:183;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.530s forwards"></path>
+          <path d="M1336 924 L1362 904 L1393 803 L1397 798 L1410 792 L1417 798 L1429 924 L1447 942" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:337 417;stroke-dashoffset:337;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.542s forwards"></path>
+          <path d="M1512 870 L1494 888 L1481 925 L1473 931 L1450 939" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:107 187;stroke-dashoffset:107;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.554s forwards"></path>
+          <path d="M1498 900 L1503 860 L1527 793 L1533 788 L1544 786 L1551 790 L1576 858 L1581 899" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:266 346;stroke-dashoffset:266;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.560s forwards"></path>
+          <path d="M1482 883 L1553 884 L1596 881" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:123 203;stroke-dashoffset:123;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.560s forwards"></path>
+          <path d="M1566 870 L1586 887 L1600 926 L1635 944" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:115 195;stroke-dashoffset:115;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.566s forwards"></path>
+          <path d="M1625 809 L1656 793 L1715 793" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:102 182;stroke-dashoffset:102;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.578s forwards"></path>
+          <path d="M1698 776 L1698 917 L1686 937" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:175 255;stroke-dashoffset:175;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.584s forwards"></path>
+          <path d="M1681 793 L1744 793 L1767 778" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:98 178;stroke-dashoffset:98;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.584s forwards"></path>
+          <path d="M1783 805 L1812 791 L1871 791" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:99 179;stroke-dashoffset:99;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.596s forwards"></path>
+          <path d="M1854 774 L1854 913 L1843 935" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:174 254;stroke-dashoffset:174;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.602s forwards"></path>
+          <path d="M1837 791 L1900 791 L1921 777" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:96 176;stroke-dashoffset:96;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.608s forwards"></path>
+          <path d="M1964 872 L1965 788 L2034 788 L2057 775" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:191 271;stroke-dashoffset:191;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.626s forwards"></path>
+          <path d="M1964 838 L1965 923 L2037 923 L2057 913" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:191 271;stroke-dashoffset:191;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.626s forwards"></path>
+          <path d="M1947 855 L2031 855 L2054 842" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:119 199;stroke-dashoffset:119;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.626s forwards"></path>
+          <path d="M2088 852 L2088 919 L2076 943" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:102 182;stroke-dashoffset:102;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.638s forwards"></path>
+          <path d="M2071 868 L2164 872" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:101 181;stroke-dashoffset:101;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.638s forwards"></path>
+          <path d="M2088 886 L2089 788 L2091 786 L2104 785 L2137 785 L2154 788 L2161 791 L2172 803 L2175 817 L2174 837 L2169 852 L2163 859 L2153 864 L2134 883" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:301 381;stroke-dashoffset:301;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.644s forwards"></path>
+          <path d="M2144 854 L2149 884 L2152 890 L2175 925 L2179 928 L2208 935" style="fill:none;stroke:#fff;stroke-width:66;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:122 202;stroke-dashoffset:122;animation:draw 0.048s cubic-bezier(.45,0,.3,1) 1.644s forwards"></path>
+        </mask>
+      </defs>
+      <image href="assets/logo_wide.png" x="0" y="0" width="2367" height="942" mask="url(#logoStrokeMaskV2)"></image>
+    </svg>
+  </div>
+  <p class="enter" style="margin: 0; font-size: clamp(13px, 1.1vw, 17px); letter-spacing: .4em; color: #000000">點擊進入　ENTER</p>
+  <button onClick="{{skipIntro}}" aria-label="點擊進入" style="position: absolute; inset: 0; background: transparent; border: 0; cursor: pointer"></button>
+</section>
+</sc-if>
+
+<!-- ============ 01 首頁｜名字（白底）/ 02 問題（黑底）/ 03 檢索 → 本次得到（黑底） ============ -->
+<sc-if value="{{showHome}}" hint-placeholder-val="{{ false }}">
+<section style="position: relative; height: 100vh; min-height: 480px; width: 100%; overflow: hidden; background: {{homeBg}}">
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; container-type: size">
+
+  <div aria-hidden="true" style="position: absolute; left: 2.75cqw; top: 0; bottom: 0; width: 2.9cqw; overflow: hidden; z-index: 2">
+    <div class="mqUp" style="writing-mode: vertical-rl; white-space: nowrap; font-size: 3.1cqw; font-weight: 300; letter-spacing: .06em; line-height: 1; color: {{mqColor}}">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; right: 2.75cqw; top: 0; bottom: 0; width: 2.9cqw; overflow: hidden; z-index: 2">
+    <div class="mqDown" style="writing-mode: vertical-rl; white-space: nowrap; font-size: 3.1cqw; font-weight: 300; letter-spacing: .06em; line-height: 1; color: {{mqColor}}">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div>
+  </div>
+
+  <button onClick="{{goHome}}" aria-label="金日事宜｜回到首頁" class="hot" style="position: absolute; left: 8cqw; top: 4cqh; width: 3.75cqw; padding: 0; background: transparent; border: 0; cursor: pointer; z-index: 6">
+    <img src="assets/logo_stack.png" alt="金日事宜" style="display: block; width: 100%; height: auto; filter: {{logoFilter}}">
+  </button>
+  <div style="position: absolute; right: 8.5cqw; top: 5.6cqh; display: flex; gap: 2.6cqw; z-index: 6">
+    <button onClick="{{openAbout}}" class="navb" aria-label="關於" style="width: 6.9cqw; height: 2.6cqw">
+      <svg viewBox="0 0 138 52" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path d="M118 40 C 136 30, 134 10, 100 4 C 70 -1, 30 0, 12 10 C -4 20, 2 38, 30 45 C 50 50, 80 50, 102 46" fill="none" stroke="{{fg}}" stroke-width="2"></path><path d="M96 49 H 132 L 124 41" fill="none" stroke="{{fg}}" stroke-width="2"></path></svg>
+      <span style="position: relative; font-size: 1.15cqw; font-weight: 600; letter-spacing: .12em; color: {{fg}}">關於</span>
+    </button>
+    <button onClick="{{openList}}" class="navb" aria-label="收錄" style="width: 6.9cqw; height: 2.6cqw">
+      <svg viewBox="0 0 138 52" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path d="M118 40 C 136 30, 134 10, 100 4 C 70 -1, 30 0, 12 10 C -4 20, 2 38, 30 45 C 50 50, 80 50, 102 46" fill="none" stroke="{{fg}}" stroke-width="2"></path><path d="M96 49 H 132 L 124 41" fill="none" stroke="{{fg}}" stroke-width="2"></path></svg>
+      <span style="position: relative; font-size: 1.15cqw; font-weight: 600; letter-spacing: .12em; color: {{fg}}">收錄</span>
+    </button>
+  </div>
+
+  <!-- 名字 -->
+  <sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
+    <div class="scr" aria-hidden="true" style="position: absolute; left: 48.7%; top: 52.4%; width: 0; height: 0; perspective: 150cqw; z-index: 1">
+      <div style="transform-style: preserve-3d; transform: rotateZ(12deg) rotateX(27deg)">
+        <div class="ring3d">
+          <sc-for list="{{nameRing}}" as="g" hint-placeholder-count="120"><span style="{{g.style}}">{{g.ch}}</span></sc-for>
+        </div>
+      </div>
+    </div>
+    <div class="{{nameCls}}" style="position: absolute; left: 50%; top: 52.4%; transform: translate(-50%, -50%); width: 27.4cqw; height: 4.75cqw; border-radius: 999px; background: #FFFFFF; border: .09cqw solid {{namePillBorder}}; display: flex; align-items: center; padding: 0 1.4cqw 0 2.2cqw; gap: .8cqw; z-index: 3">
+      <label for="nmV2" class="sr">輸入你的代稱</label>
+      <input id="nmV2" class="pill-in" value="{{name}}" onChange="{{onName}}" onKeyDown="{{nameKey}}" placeholder="輸入你的代稱" autocomplete="off" maxlength="12" style="flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: #000; caret-color: #000; font-size: 1.5cqw; font-weight: 500; letter-spacing: .1em">
+      <button onClick="{{submitName}}" aria-label="下一步" class="hot" style="flex: none; width: 3.2cqw; height: 3.2cqw; padding: 0; border: 0; background: transparent; cursor: pointer">
+        <svg viewBox="0 0 48 32" aria-hidden="true" style="width: 100%; height: 100%"><path d="M2 26 H42 L30 8" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+  </sc-if>
+
+  <!-- 問題 -->
+  <sc-if value="{{isQuestion}}" hint-placeholder-val="{{ false }}">
+    <div class="scr" aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 0; height: 0; perspective: 150cqw; z-index: 1">
+      <div style="transform-style: preserve-3d; transform: rotateZ(38deg) rotateX(58deg)">
+        <div class="ring3d">
+          <sc-for list="{{askRing}}" as="g" hint-placeholder-count="120"><span style="{{g.style}}">{{g.ch}}</span></sc-for>
+        </div>
+      </div>
+    </div>
+    <div class="{{qCls}}" style="position: absolute; left: 50%; top: 49.1%; transform: translate(-50%, -50%); width: 36.3cqw; height: 4.75cqw; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 1.6cqw .35cqw rgba(255,255,255,.75); display: flex; align-items: center; padding: 0 1.6cqw 0 2.2cqw; gap: .8cqw; z-index: 3">
+      <label for="qsV2" class="sr">來 說出你的煩惱</label>
+      <input id="qsV2" class="pill-in" value="{{q}}" onChange="{{onQ}}" onKeyDown="{{qKey}}" placeholder="來 說出你的煩惱" autocomplete="off" maxlength="60" style="flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: #000; caret-color: #000; font-size: 1.5cqw; font-weight: 500; letter-spacing: .1em">
+      <button onClick="{{submitQ}}" aria-label="送出問題" class="hot" style="flex: none; width: 3.2cqw; height: 3.2cqw; padding: 0; border: 0; background: transparent; cursor: pointer">
+        <svg viewBox="0 0 48 32" aria-hidden="true" style="width: 100%; height: 100%"><path d="M2 26 H42 L30 8" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+    <div style="position: absolute; left: 50%; top: 57.6%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 1.2cqh; z-index: 3">
+      <div style="display: flex; gap: .7cqw">
+        <button onClick="{{chip0}}" class="chip {{chip0Cls}}" style="height: 2.1cqw; padding: 0 .95cqw; font-size: 1.3cqw; letter-spacing: .05em">未來迷茫</button>
+        <button onClick="{{chip1}}" class="chip {{chip1Cls}}" style="height: 2.1cqw; padding: 0 .95cqw; font-size: 1.3cqw; letter-spacing: .05em">思考卡住，沒有方向</button>
+        <button onClick="{{chip4}}" class="chip {{chip4Cls}}" style="height: 2.1cqw; padding: 0 .95cqw; font-size: 1.3cqw; letter-spacing: .05em">在意別人眼光</button>
+      </div>
+      <div style="display: flex; gap: .7cqw">
+        <button onClick="{{chip3}}" class="chip {{chip3Cls}}" style="height: 2.1cqw; padding: 0 .95cqw; font-size: 1.3cqw; letter-spacing: .05em">為什麼付出努力卻都沒有收穫</button>
+        <button onClick="{{chip2}}" class="chip {{chip2Cls}}" style="height: 2.1cqw; padding: 0 .95cqw; font-size: 1.3cqw; letter-spacing: .05em">害怕失敗</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- 檢索 → 本次得到 → zoom in -->
+  <sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{isLoad}}" hint-placeholder-val="{{ true }}">
+      <div class="fade" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6cqw; z-index: 3">
+        <div aria-hidden="true" style="position: relative; width: 12cqw; height: 12cqw; margin-bottom: 1cqw"><svg viewBox="0 0 200 200" aria-hidden="true" style="display: block; width: 100%; height: 100%; overflow: visible"><defs><filter id="gooLoadV2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="7"></feGaussianBlur><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"></feColorMatrix></filter></defs><g filter="url(#gooLoadV2)"><g style="transform-origin: 100px 100px; animation: gooSpin 3.6s linear -0.00s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.0s ease-in-out -0.00s infinite alternate"><circle cx="162" cy="100" r="18.6" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.9s linear -0.43s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.3s ease-in-out -0.33s infinite alternate"><circle cx="162" cy="100" r="13.6" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.4s linear -0.75s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 0.9s ease-in-out -0.66s infinite alternate"><circle cx="162" cy="100" r="16.1" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 4.2s linear -1.39s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.6s ease-in-out -0.99s infinite alternate"><circle cx="162" cy="100" r="11.8" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.7s linear -1.67s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.1s ease-in-out -1.35s infinite alternate"><circle cx="162" cy="100" r="17.4" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 4.0s linear -2.28s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.4s ease-in-out -1.71s infinite alternate"><circle cx="162" cy="100" r="13.0" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.5s linear -2.38s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 0.8s ease-in-out -2.04s infinite alternate"><circle cx="162" cy="100" r="15.5" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 4.3s linear -3.40s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.7s ease-in-out -2.37s infinite alternate"><circle cx="162" cy="100" r="11.2" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.8s linear -3.42s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.2s ease-in-out -2.70s infinite alternate"><circle cx="162" cy="100" r="14.9" fill="#FFFFFF"></circle></g></g></g></svg></div>
+        <p style="margin: 0; font-size: 1.5cqw; font-weight: 700; letter-spacing: .3em; color: #CCA250">正在整理這筆提問</p>
+        <p class="blink" style="margin: 0; font-size: 1cqw; letter-spacing: .2em; color: rgba(255,255,255,.75)">引路人正在對照金剛經句…</p>
+        <p style="margin: 0; max-width: 60cqw; text-align: center; font-size: 1cqw; letter-spacing: .1em; color: rgba(255,255,255,.6)">「{{q}}」</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{isGot}}" hint-placeholder-val="{{ false }}">
+      <div class="fade" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 1.8cqw; z-index: 3">
+        <div class="{{gotDotsCls}}" aria-hidden="true" style="position: relative; width: 7.4cqw; height: 7.4cqw; flex: none"><svg viewBox="0 0 200 200" aria-hidden="true" style="display: block; width: 100%; height: 100%; overflow: visible"><defs><filter id="gooGotV2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="7"></feGaussianBlur><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"></feColorMatrix></filter></defs><g filter="url(#gooGotV2)"><g style="transform-origin: 100px 100px; animation: gooSpin 3.6s linear -0.00s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.0s ease-in-out -0.00s infinite alternate"><circle cx="162" cy="100" r="18.6" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.9s linear -0.43s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.3s ease-in-out -0.33s infinite alternate"><circle cx="162" cy="100" r="13.6" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.4s linear -0.75s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 0.9s ease-in-out -0.66s infinite alternate"><circle cx="162" cy="100" r="16.1" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 4.2s linear -1.39s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.6s ease-in-out -0.99s infinite alternate"><circle cx="162" cy="100" r="11.8" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.7s linear -1.67s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.1s ease-in-out -1.35s infinite alternate"><circle cx="162" cy="100" r="17.4" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 4.0s linear -2.28s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.4s ease-in-out -1.71s infinite alternate"><circle cx="162" cy="100" r="13.0" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.5s linear -2.38s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 0.8s ease-in-out -2.04s infinite alternate"><circle cx="162" cy="100" r="15.5" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 4.3s linear -3.40s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.7s ease-in-out -2.37s infinite alternate"><circle cx="162" cy="100" r="11.2" fill="#FFFFFF"></circle></g></g><g style="transform-origin: 100px 100px; animation: gooSpin 3.8s linear -3.42s infinite"><g style="transform-origin: 162px 100px; animation: gooPulse 1.2s ease-in-out -2.70s infinite alternate"><circle cx="162" cy="100" r="14.9" fill="#FFFFFF"></circle></g></g></g></svg></div>
+        <h1 class="{{gotTextCls}}" style="margin: 0; font-size: 6.3cqw; font-weight: 800; letter-spacing: .12em; line-height: 1; color: #FFFFFF; transform-origin: 63% 52%; white-space: nowrap">本次得到</h1>
+      </div>
+      <div aria-hidden="true" class="{{gotWhiteCls}}" style="position: absolute; inset: -60cqw; background: #FFFFFF; opacity: 0; z-index: 5; pointer-events: none"></div>
+    </sc-if>
+  </sc-if>
+</div>
+</section>
+</sc-if>
+
+<!-- ============ 04 互動體驗（公版：鏡頭畫面為底） ============ -->
+<sc-if value="{{isInteract}}" hint-placeholder-val="{{ false }}">
+<section onPointerMove="{{ixMove}}" onPointerDown="{{ixDown}}" onPointerUp="{{ixUp}}" onPointerCancel="{{ixUp}}" onPointerLeave="{{ixLeave}}" style="position: relative; height: 100vh; min-height: 480px; width: 100%; overflow: hidden; background: {{ixBg}}; touch-action: none; user-select: none; -webkit-user-select: none; cursor: {{ixCursor}}">
+  <div aria-hidden="true" style="display: none">
+    <img ref="{{i2r0}}" src="assets/i2_01.png" alt=""><img ref="{{i2r1}}" src="assets/i2_02.png" alt=""><img ref="{{i2r2}}" src="assets/i2_03.png" alt=""><img ref="{{i2r3}}" src="assets/i2_04.png" alt=""><img ref="{{i2r4}}" src="assets/i2_05.png" alt=""><img ref="{{i2r5}}" src="assets/i2_06.png" alt=""><img ref="{{i2r6}}" src="assets/i2_07.png" alt="">
+    <img ref="{{blurImgRef}}" src="assets/i18_blur.png" alt=""><img ref="{{sharpImgRef}}" src="assets/i18_sharp.png" alt="">
+  </div>
+  <video ref="{{videoRef}}" muted="{{ true }}" playsInline="{{ true }}" autoPlay="{{ true }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: {{camO}}; transition: opacity .8s ease"></video>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: #000000; opacity: {{camVeil}}; pointer-events: none"></div>
+  <canvas ref="{{lmRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2"></canvas>
+
+  <div ref="{{stageRef}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; container-type: size; z-index: 3">
+    <!-- 公版：觀者名 + 提問 + logo -->
+    <div style="position: absolute; left: 4.4cqw; top: 4.2cqh; max-width: 70cqw">
+      <h1 style="margin: 0; font-size: 4.3cqw; font-weight: 900; line-height: 1.05; letter-spacing: .04em; color: {{ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">({{name}})</h1>
+      <p style="margin: .7cqw 0 0; font-size: 1.15cqw; font-weight: 400; letter-spacing: .08em; color: {{ink}}; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">：{{q}}</p>
+    </div>
+    <button onClick="{{goHome}}" aria-label="金日事宜｜回到首頁" class="hot" style="position: absolute; right: 3.8cqw; top: 4.8cqh; width: 3.75cqw; padding: 0; background: transparent; border: 0; cursor: pointer; z-index: 6">
+      <img src="assets/logo_stack.png" alt="金日事宜" style="display: block; width: 100%; height: auto; filter: {{inkFilter}}">
+    </button>
+
+    <!-- 互動 1｜三心不可得：時鐘（每到一個點停頓，移動時有殘影） -->
+    <sc-if value="{{isClock}}" hint-placeholder-val="{{ false }}">
+      <p class="sr">過去心不可得，現在心不可得，未來心不可得。</p>
+      <svg viewBox="0 0 1600 900" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+        <circle cx="800" cy="486" r="350" fill="none" stroke="{{ink}}" stroke-opacity=".18" stroke-width="1.5"></circle>
+        <circle ref="{{arcRef}}" cx="800" cy="486" r="350" fill="none" stroke="{{ink}}" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"></circle>
+        <circle cx="800" cy="486" r="7" fill="{{ink}}"></circle>
+      </svg>
+      <sc-for list="{{tickDots}}" as="t" hint-placeholder-count="12"><span aria-hidden="true" style="{{t.style}}"></span></sc-for>
+      <div ref="{{ghost4Ref}}" aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform: rotate(-90deg); opacity: 0; will-change: transform, opacity">
+        <div style="position: absolute; left: .6cqw; top: -.85cqw; width: 12.4cqw; height: 1.7cqw; background: {{ink}}; display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw">
+          <span style="color: {{inkRev}}; font-size: 1.05cqw; font-weight: 500; letter-spacing: .12em; white-space: nowrap">心不可得</span>
+        </div>
+        <div style="position: absolute; left: 21.5cqw; top: 0; width: 0; height: 0">
+          <span style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 4.4cqw; font-weight: 500; letter-spacing: .02em; white-space: nowrap; color: {{ink}}">現在</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(-46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 600; white-space: nowrap; color: {{ink}}; opacity: .7; filter: blur(.16cqw)">過去</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 300; white-space: nowrap; color: transparent; -webkit-text-stroke: .07cqw {{ink}}; opacity: .6">未來</span>
+        </div>
+      </div>
+      <div ref="{{ghost3Ref}}" aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform: rotate(-90deg); opacity: 0; will-change: transform, opacity">
+        <div style="position: absolute; left: .6cqw; top: -.85cqw; width: 12.4cqw; height: 1.7cqw; background: {{ink}}; display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw">
+          <span style="color: {{inkRev}}; font-size: 1.05cqw; font-weight: 500; letter-spacing: .12em; white-space: nowrap">心不可得</span>
+        </div>
+        <div style="position: absolute; left: 21.5cqw; top: 0; width: 0; height: 0">
+          <span style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 4.4cqw; font-weight: 500; letter-spacing: .02em; white-space: nowrap; color: {{ink}}">現在</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(-46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 600; white-space: nowrap; color: {{ink}}; opacity: .7; filter: blur(.16cqw)">過去</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 300; white-space: nowrap; color: transparent; -webkit-text-stroke: .07cqw {{ink}}; opacity: .6">未來</span>
+        </div>
+      </div>
+      <div ref="{{ghost2Ref}}" aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform: rotate(-90deg); opacity: 0; will-change: transform, opacity">
+        <div style="position: absolute; left: .6cqw; top: -.85cqw; width: 12.4cqw; height: 1.7cqw; background: {{ink}}; display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw">
+          <span style="color: {{inkRev}}; font-size: 1.05cqw; font-weight: 500; letter-spacing: .12em; white-space: nowrap">心不可得</span>
+        </div>
+        <div style="position: absolute; left: 21.5cqw; top: 0; width: 0; height: 0">
+          <span style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 4.4cqw; font-weight: 500; letter-spacing: .02em; white-space: nowrap; color: {{ink}}">現在</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(-46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 600; white-space: nowrap; color: {{ink}}; opacity: .7; filter: blur(.16cqw)">過去</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 300; white-space: nowrap; color: transparent; -webkit-text-stroke: .07cqw {{ink}}; opacity: .6">未來</span>
+        </div>
+      </div>
+      <div ref="{{ghost1Ref}}" aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform: rotate(-90deg); opacity: 0; will-change: transform, opacity">
+        <div style="position: absolute; left: .6cqw; top: -.85cqw; width: 12.4cqw; height: 1.7cqw; background: {{ink}}; display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw">
+          <span style="color: {{inkRev}}; font-size: 1.05cqw; font-weight: 500; letter-spacing: .12em; white-space: nowrap">心不可得</span>
+        </div>
+        <div style="position: absolute; left: 21.5cqw; top: 0; width: 0; height: 0">
+          <span style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 4.4cqw; font-weight: 500; letter-spacing: .02em; white-space: nowrap; color: {{ink}}">現在</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(-46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 600; white-space: nowrap; color: {{ink}}; opacity: .7; filter: blur(.16cqw)">過去</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 300; white-space: nowrap; color: transparent; -webkit-text-stroke: .07cqw {{ink}}; opacity: .6">未來</span>
+        </div>
+      </div>
+      <div ref="{{rotorRef}}" aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform: rotate(-90deg); opacity: 1; will-change: transform, opacity">
+        <div style="position: absolute; left: .6cqw; top: -.85cqw; width: 12.4cqw; height: 1.7cqw; background: {{ink}}; display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw">
+          <span style="color: {{inkRev}}; font-size: 1.05cqw; font-weight: 500; letter-spacing: .12em; white-space: nowrap">心不可得</span>
+        </div>
+        <div style="position: absolute; left: 21.5cqw; top: 0; width: 0; height: 0">
+          <span style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 4.4cqw; font-weight: 500; letter-spacing: .02em; white-space: nowrap; color: {{ink}}">現在</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(-46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 600; white-space: nowrap; color: {{ink}}; opacity: .7; filter: blur(.16cqw)">過去</span>
+        </div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(46deg)">
+          <span style="position: absolute; left: 16.5cqw; top: 0; transform: translate(-50%, -50%) rotate(90deg); font-size: 3cqw; font-weight: 300; white-space: nowrap; color: transparent; -webkit-text-stroke: .07cqw {{ink}}; opacity: .6">未來</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 互動 2｜如夢幻泡影：碰到的字化成泡泡雲，再像泡影一樣散去 -->
+    <sc-if value="{{isBubble}}" hint-placeholder-val="{{ false }}">
+      <p class="sr">一切有為法，如夢幻泡影，如露亦如電，應作如是觀。</p>
+      <canvas ref="{{bubRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+      <svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><filter id="gooBubV2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="4"></feGaussianBlur><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"></feColorMatrix></filter></defs></svg>
+      <canvas ref="{{gooRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: url(#gooBubV2)"></canvas>
+    </sc-if>
+
+    <!-- 互動 18｜如來說世界：模糊 → 手靠近處變清晰 -->
+    <sc-if value="{{isBlur}}" hint-placeholder-val="{{ false }}">
+      <p class="sr">如來說世界，非世界，是名世界。</p>
+      <canvas ref="{{blurRef}}" aria-hidden="true" style="position: absolute; left: 8%; top: 36.4%; width: 84%; height: 26%; pointer-events: none; filter: {{inkFilter}}"></canvas>
+    </sc-if>
+
+    <!-- 手勢提示 -->
+    <sc-if value="{{hintBig}}" hint-placeholder-val="{{ false }}">
+      <div class="fade" style="position: absolute; left: 50%; bottom: 7cqh; transform: translateX(-50%); display: flex; align-items: center; gap: 1.6cqw; padding: 1.2cqw 2.2cqw 1.2cqw 1.4cqw; background: rgba(0,0,0,.86); border-radius: 999px; color: #fff; z-index: 8; pointer-events: none">
+        <div style="position: relative; width: 6cqw; height: 6cqw; flex: none; display: flex; align-items: center; justify-content: center">
+          <svg viewBox="0 0 48 48" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="24" cy="24" r="19" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2 4"></circle></svg>
+          <div class="{{hintAnim}}" style="width: 2.6cqw; height: 2.6cqw">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 100%; height: 100%" fill="none" stroke="#CCA250" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"></path><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"></path><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"></path><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: .4cqw">
+          <span style="font-size: .9cqw; letter-spacing: .3em; color: #CCA250">手勢提示</span>
+          <span style="font-size: 1.35cqw; font-weight: 500; letter-spacing: .08em; white-space: nowrap">{{hintText}}</span>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{hintSmall}}" hint-placeholder-val="{{ true }}">
+      <div style="position: absolute; left: 50%; bottom: 4.6cqh; transform: translateX(-50%); display: flex; align-items: center; gap: .8cqw; padding: .55cqw 1.3cqw .55cqw .9cqw; background: rgba(255,255,255,.82); border: .08cqw solid rgba(0,0,0,.2); border-radius: 999px; z-index: 8; pointer-events: none">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 1.5cqw; height: 1.5cqw" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"></path><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"></path><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"></path><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+        <span style="font-size: 1cqw; letter-spacing: .08em; color: #000; white-space: nowrap">{{hintText}}</span>
+        <span style="font-size: 1cqw; font-weight: 700; letter-spacing: .06em; color: #8a6a1f; white-space: nowrap">{{progressText}}</span>
+      </div>
+    </sc-if>
+
+    <!-- 鏡頭狀態 -->
+    <div role="status" style="position: absolute; left: 4.4cqw; bottom: 4.6cqh; display: flex; align-items: center; gap: .6cqw; padding: .45cqw 1cqw; background: rgba(255,255,255,.82); border-radius: 999px; font-size: .85cqw; letter-spacing: .08em; color: #333; z-index: 8">
+      <span style="width: .7cqw; height: .7cqw; border-radius: 50%; background: {{statusDot}}"></span>
+      <span>{{statusText}}</span>
+    </div>
+
+    <!-- 完成 → 完整解析 -->
+    <sc-if value="{{ixDone}}" hint-placeholder-val="{{ false }}">
+      <button ref="{{doneRef}}" onClick="{{toAnalysis}}" class="doneBtn" aria-label="完整解析" style="position: absolute; right: 4.2cqw; bottom: 6cqh; width: 9.6cqw; height: 9.6cqw; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 9">
+        <div class="spinSlow" aria-hidden="true" style="position: absolute; inset: 0">
+          <sc-for list="{{doneBeads}}" as="b" hint-placeholder-count="18"><span style="{{b.style}}"></span></sc-for>
+        </div>
+        <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg)"><circle ref="{{doneArcRef}}" cx="50" cy="50" r="40" fill="none" stroke="#CCA250" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"></circle></svg>
+        <div class="doneCore" style="position: absolute; inset: 14%; border-radius: 50%; background: #000; color: #fff; border: .1cqw solid rgba(255,255,255,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3cqw; transition: background .2s, color .2s">
+          <span style="font-size: 1.45cqw; font-weight: 800; letter-spacing: .12em; line-height: 1.15">完整</span>
+          <span style="font-size: 1.45cqw; font-weight: 800; letter-spacing: .12em; line-height: 1.15">解析</span>
+          <span style="font-size: .75cqw; letter-spacing: .1em; opacity: .8">→</span>
+        </div>
+        <span style="position: absolute; left: 50%; top: 104%; transform: translateX(-50%); white-space: nowrap; font-size: .85cqw; letter-spacing: .1em; color: {{ink}}">把手停在這裡</span>
+      </button>
+    </sc-if>
+  </div>
+
+  <div ref="{{cursorRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #000; background: rgba(255,255,255,.55); box-shadow: 0 0 0 4px rgba(204,162,80,.45); opacity: 0; pointer-events: none; z-index: 20; will-change: transform, opacity"></div>
+</section>
+</sc-if>
+
+<!-- ============ 05 完成紀錄｜觀看解析 ============ -->
+<sc-if value="{{isAnalysis}}" hint-placeholder-val="{{ false }}">
+<section style="position: relative; min-height: 100vh; width: 100%; background: #FFFFFF; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; left: clamp(8px, 2.75vw, 52px); top: 0; bottom: 0; width: clamp(22px, 2.9vw, 56px); overflow: hidden">
+    <div class="mqUp" style="writing-mode: vertical-rl; white-space: nowrap; font-size: clamp(22px, 3.1vw, 58px); font-weight: 300; letter-spacing: .06em; line-height: 1; color: #B3B3B3">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; right: clamp(8px, 2.75vw, 52px); top: 0; bottom: 0; width: clamp(22px, 2.9vw, 56px); overflow: hidden">
+    <div class="mqDown" style="writing-mode: vertical-rl; white-space: nowrap; font-size: clamp(22px, 3.1vw, 58px); font-weight: 300; letter-spacing: .06em; line-height: 1; color: #B3B3B3">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div>
+  </div>
+  <div class="scr" style="position: relative; max-width: 860px; margin: 0 auto; padding: clamp(40px, 8vh, 96px) clamp(56px, 8vw, 96px) 72px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <span style="font-size: 14px; letter-spacing: .3em; color: #8a6a1f">本次得到 · No.{{gotNum}}</span>
+      <button onClick="{{goHome}}" aria-label="金日事宜｜回到首頁" class="hot" style="width: 52px; padding: 0; background: transparent; border: 0; cursor: pointer"><img src="assets/logo_stack.png" alt="金日事宜" style="display: block; width: 100%; height: auto"></button>
+    </div>
+    <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+      <span style="font-size: 20px; font-weight: 500; letter-spacing: .1em">給：</span>
+      <span style="font-size: clamp(32px, 4.4vw, 52px); font-weight: 900; letter-spacing: .04em">({{name}})</span>
+    </div>
+    <h2 style="margin: 0; font-size: clamp(34px, 5vw, 60px); font-weight: 800; line-height: 1.3; letter-spacing: .06em; white-space: pre-line">{{gotGoldBreak}}</h2>
+    <span style="align-self: flex-start; padding: 6px 16px; border-radius: 999px; background: #000; color: #fff; font-size: 14px; letter-spacing: .2em">金剛經・{{gotPin}}</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; border-top: 1.5px solid #000; padding-top: 28px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 13px; letter-spacing: .3em; color: #8a6a1f">你的提問</span>
+        <p style="margin: 0; font-size: 17px; line-height: 1.8; letter-spacing: .06em">「{{q}}」</p>
+        <span style="font-size: 13px; letter-spacing: .3em; color: #8a6a1f; margin-top: 12px">對應的煩惱</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.8; letter-spacing: .06em">{{gotTopic}}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 13px; letter-spacing: .3em; color: #8a6a1f">經文怎麼說</span>
+        <p style="margin: 0; font-size: 17px; line-height: 1.9; letter-spacing: .06em">{{gotMean}}</p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 8px">
+      <button onClick="{{replay}}" class="btnK" style="height: 46px; padding: 0 22px; font-size: 15px; letter-spacing: .14em">再體驗一次</button>
+      <button onClick="{{openList}}" class="btnK" style="height: 46px; padding: 0 22px; font-size: 15px; letter-spacing: .14em">其他收錄</button>
+      <button onClick="{{goHome}}" class="btnK" style="height: 46px; padding: 0 22px; font-size: 15px; letter-spacing: .14em">回到首頁</button>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ 收錄｜21 則經句 ============ -->
+<sc-if value="{{listOpen}}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="收錄" style="position: fixed; inset: 0; z-index: 40; background: #000000; color: #fff; overflow-y: auto">
+    <div class="scr" style="max-width: 1080px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px) 72px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; letter-spacing: .3em; color: #CCA250">COLLECTION</span>
+          <h2 style="margin: 0; font-size: 36px; font-weight: 800; letter-spacing: .14em">收錄</h2>
+        </div>
+        <button onClick="{{closeList}}" aria-label="關閉" class="hot" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #fff; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 4 L16 16 M16 4 L4 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid rgba(255,255,255,.25)">
+        <sc-for list="{{sutras}}" as="s" hint-placeholder-count="21">
+          <div class="card-row" style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px; border-bottom: 1px solid rgba(255,255,255,.25)">
+            <span style="font-size: 13px; letter-spacing: .2em; color: #CCA250">No.{{s.num}}</span>
+            <p style="margin: 0; font-size: 17px; line-height: 1.7; letter-spacing: .06em">{{s.gold}}</p>
+            <sc-if value="{{s.has}}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{s.play}}" class="go" style="align-self: flex-start; height: 34px; padding: 0 16px; font-size: 13px; letter-spacing: .14em">前往體驗 →</button>
+            </sc-if>
+            <sc-if value="{{s.none}}" hint-placeholder-val="{{ true }}">
+              <span style="font-size: 12px; letter-spacing: .14em; color: rgba(255,255,255,.45)">互動製作中</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ============ 關於 ============ -->
+<sc-if value="{{aboutOpen}}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 24px">
+    <div role="dialog" aria-label="關於" class="scr" style="background: #fff; color: #000; border-radius: 28px; padding: clamp(32px, 5vw, 64px); max-width: 720px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; max-height: 92vh; overflow: auto">
+      <img src="assets/logo_stack.png" alt="金日事宜" style="width: 64px">
+      <span style="font-weight: 700; letter-spacing: .24em; font-size: 13px">TODAY'S MATTER</span>
+      <p style="margin: 6px 0 0; font-size: 15px; line-height: 2; letter-spacing: .08em">每個問題，都藏著不同的思考方向。<br>說出你心中的疑問，讓千年前《金剛經》的智慧與今日的生活相遇，或許能為你帶來意想不到的觀點。</p>
+      <p style="margin: 0; font-size: 12px; line-height: 2; letter-spacing: .1em; color: #8a6a1f">輸入名字 → 提出問題 → 對照經句 → 本次得到 → 互動體驗 → 觀看解析</p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.8; letter-spacing: .06em; color: #555">互動體驗會使用你的鏡頭辨識手勢，畫面只在你的瀏覽器裡處理，不會上傳。</p>
+      <button onClick="{{closeAbout}}" style="margin-top: 6px; border: 0; background: #000; color: #fff; border-radius: 999px; padding: 11px 28px; font-size: 14px; font-weight: 700; letter-spacing: .14em; cursor: pointer">開始 →</button>
+    </div>
+  </div>
+</sc-if>
+
+<div class="veil" aria-hidden="true" style="background: {{veilColor}}; opacity: {{veilOp}}"></div>
+</div>
+</template>
+<script>
+// 迷你執行環境：把 Claude Design 的 .dc.html 範本（{{洞}}、sc-if、sc-for、事件、ref）在一般瀏覽器裡跑起來
+(function () {
+  const EV = { change: 'input' };
+  const BOOL = { muted: 'muted', playsinline: 'playsInline', autoplay: 'autoplay' };
+  function lookup(scope, path) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+    return v;
+  }
+  const HOLE = /\{\{([^}]+)\}\}/g, ONLY = /^\s*\{\{([^}]+)\}\}\s*$/;
+  function val(str, scope) {
+    const m = str.match(ONLY); if (m) return lookup(scope, m[1]);
+    return str.replace(HOLE, (_, p) => { const v = lookup(scope, p); return v == null ? '' : String(v); });
+  }
+  // 範本節點 → 虛擬節點
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { const t = node.nodeValue; out.push({ text: t.indexOf('{{') >= 0 ? val(t, scope) + '' : t }); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'sc-if') { if (val(node.getAttribute('value') || '', scope)) node.childNodes.forEach((c) => build(c, scope, out)); return; }
+    if (tag === 'sc-for') {
+      const list = val(node.getAttribute('list') || '', scope) || [], as = node.getAttribute('as') || 'item';
+      list.forEach((it, i) => { const s = Object.create(scope); s[as] = it; s.$index = i; node.childNodes.forEach((c) => build(c, s, out)); });
+      return;
+    }
+    const attrs = {};
+    for (const a of node.attributes) { if (a.name.indexOf('hint-') === 0) continue; attrs[a.name] = a.value.indexOf('{{') >= 0 ? val(a.value, scope) : a.value; }
+    const kids = []; node.childNodes.forEach((c) => build(c, scope, kids));
+    out.push({ tag, ns: node.namespaceURI, attrs, kids });
+  }
+  function create(v) {
+    if (v.text !== undefined) return document.createTextNode(v.text);
+    const el = document.createElementNS(v.ns, v.tag); el.__a = {}; el.__h = {}; patchEl(el, v); return el;
+  }
+  function patchEl(el, v) {
+    const old = el.__a, nu = v.attrs;
+    for (const k in old) if (!(k in nu)) { if (k.indexOf('on') !== 0 && k !== 'ref') el.removeAttribute(k); }
+    for (const k in nu) {
+      const x = nu[k];
+      if (k === 'ref') { if (x && typeof x === 'object') x.current = el; continue; }
+      if (k.indexOf('on') === 0 && (typeof x === 'function' || x == null)) {
+        const ev = EV[k.slice(2)] || k.slice(2);
+        if (!(ev in el.__h)) el.addEventListener(ev, (e) => { const f = el.__h[ev]; if (f) f(e); });
+        el.__h[ev] = x; continue;
+      }
+      if (k === 'value' && 'value' in el && el.localName !== 'button') { if (el.value !== String(x ?? '')) el.value = x ?? ''; old[k] = x; continue; }
+      if (BOOL[k]) { el[BOOL[k]] = !!x; if (x) el.setAttribute(k, ''); else el.removeAttribute(k); continue; }
+      if (old[k] === x) continue;
+      if (x === false || x == null) el.removeAttribute(k); else el.setAttribute(k, x === true ? '' : String(x));
+    }
+    el.__a = Object.assign({}, nu);
+    patchKids(el, v.kids);
+  }
+  function patchKids(el, kids) {
+    const cur = Array.from(el.childNodes);
+    kids.forEach((v, i) => {
+      const n = cur[i];
+      if (!n) { el.appendChild(create(v)); return; }
+      if (v.text !== undefined) { if (n.nodeType === 3) { if (n.nodeValue !== v.text) n.nodeValue = v.text; } else el.replaceChild(create(v), n); return; }
+      if (n.nodeType === 1 && n.localName === v.tag && n.namespaceURI === v.ns && n.__a) patchEl(n, v);
+      else el.replaceChild(create(v), n);
+    });
+    for (let i = cur.length - 1; i >= kids.length; i--) el.removeChild(cur[i]);
+  }
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(o, cb) { Object.assign(this.state, typeof o === 'function' ? o(this.state, this.props) : o); this.__sched(); if (cb) setTimeout(cb, 0); }
+    forceUpdate() { this.__sched(); }
+  }
+  window.DCLogic = DCLogic;
+  window.React = { createRef: () => ({ current: null }) };
+  window.mountDC = function (Comp, props, root, tplRoot) {
+    const c = new Comp(props); let queued = false;
+    const render = () => { queued = false; const out = []; const vals = c.renderVals(); tplRoot.childNodes.forEach((n) => build(n, vals, out)); patchKids(root, out); };
+    c.__sched = () => { if (!queued) { queued = true; Promise.resolve().then(render); } };
+    render(); if (c.componentDidMount) c.componentDidMount();
+    window.addEventListener('beforeunload', () => { if (c.componentWillUnmount) c.componentWillUnmount(); });
+    return c;
+  };
+})();
+
+</script>
+<script>
+
+// ===================== 資料 =====================
+const GOLD = '#CCA250';
+const ZEV = "'ZevHeiTC-N Web','Noto Sans TC',sans-serif";
+const MONO = "'Courier Prime','Courier New',monospace";
+const A = {
+  i2: ['assets/i2_01.png', 'assets/i2_02.png', 'assets/i2_03.png', 'assets/i2_04.png', 'assets/i2_05.png', 'assets/i2_06.png', 'assets/i2_07.png'],
+  blur: 'assets/i18_blur.png',
+  sharp: 'assets/i18_sharp.png'
+};
+// 互動 2：AE 輸出的「腐蝕中的字」序列（1920×1080 合成中的位置、每格大小、sprite 欄數、格數）
+const I2 = [
+  { name: '一切有為法', x: 297, y: 327, w: 791, h: 177, cols: 4, n: 47 },
+  { name: '如', x: 296, y: 455, w: 263, h: 324, cols: 8, n: 45 },
+  { name: '夢', x: 565, y: 452, w: 260, h: 331, cols: 8, n: 43 },
+  { name: '幻', x: 831, y: 458, w: 258, h: 321, cols: 8, n: 45 },
+  { name: '泡', x: 1094, y: 455, w: 266, h: 330, cols: 8, n: 40 },
+  { name: '影', x: 1358, y: 460, w: 260, h: 324, cols: 8, n: 44 },
+  { name: '如露亦如電，應作如是觀', x: 297, y: 751, w: 1322, h: 166, cols: 3, n: 45 }
+];
+// 互動 18：三段文字在圖上的橫向範圍（0–1）
+const I18_ASPECT = 3137 / 545;
+const I18_REGIONS = [[0.046, 0.353], [0.421, 0.603], [0.667, 0.955]];
+// 預先算好的資料（避免在瀏覽器讀取圖片像素）：互動 2 每組字上的取樣點、互動 18 文字所在的格子（60×11）
+const I2_PTS = [[[312,408],[328,418],[328,432],[338,422],[342,412],[358,418],[412,422],[418,408],[448,418],[452,392],[458,398],[458,412],[458,422],[462,402],[468,412],[472,372],[472,408],[478,348],[478,382],[478,412],[478,428],[478,472],[482,362],[492,388],[492,408],[498,398],[498,408],[498,458],[498,472],[502,342],[502,392],[508,422],[508,432],[528,342],[528,392],[532,402],[532,422],[532,438],[538,408],[542,382],[548,402],[552,358],[558,348],[558,382],[558,408],[598,352],[598,362],[598,422],[598,428],[608,358],[612,372],[612,448],[618,372],[622,482],[632,408],[632,428],[632,438],[638,452],[642,468],[648,432],[652,402],[658,358],[658,422],[668,448],[672,412],[678,438],[678,478],[682,352],[688,462],[692,408],[698,458],[718,362],[722,438],[728,362],[728,442],[732,468],[742,452],[742,462],[748,378],[748,448],[752,352],[758,378],[758,392],[758,402],[758,468],[768,348],[768,388],[772,482],[778,362],[778,372],[778,472],[782,368],[782,392],[782,418],[788,362],[788,432],[788,458],[788,482],[792,368],[792,398],[792,442],[792,482],[798,352],[798,408],[798,442],[798,482],[802,348],[802,412],[802,422],[802,438],[808,372],[812,422],[812,458],[822,468],[828,472],[838,472],[848,438],[868,398],[868,472],[872,472],[872,482],[878,408],[878,478],[882,378],[888,352],[888,398],[898,422],[908,382],[908,398],[918,382],[922,452],[922,458],[932,468],[938,412],[938,468],[938,482],[942,388],[942,402],[942,408],[942,488],[948,352],[952,408],[958,358],[958,382],[958,402],[958,432],[962,352],[962,358],[962,442],[962,458],[972,368],[1042,418],[1048,412],[1052,392],[1052,432],[1058,412],[1058,432],[1062,398],[1062,408],[1072,398]],[[312,732],[318,568],[322,598],[322,628],[328,518],[328,542],[328,562],[332,528],[332,532],[332,562],[332,708],[332,728],[332,762],[338,502],[338,542],[338,582],[338,642],[338,672],[338,742],[348,492],[352,488],[352,498],[352,662],[358,552],[358,642],[358,708],[362,482],[368,498],[368,508],[368,608],[368,622],[372,678],[378,472],[378,732],[382,578],[388,632],[388,728],[392,602],[398,572],[398,602],[398,722],[402,568],[412,738],[418,568],[422,602],[422,608],[422,702],[432,528],[432,572],[438,592],[438,718],[438,732],[438,742],[442,582],[448,598],[448,622],[448,712],[452,508],[452,528],[452,568],[452,692],[458,692],[462,528],[462,622],[462,652],[468,522],[468,602],[468,652],[468,712],[468,728],[472,598],[472,652],[472,658],[478,542],[478,732],[482,522],[482,562],[488,502],[488,512],[492,552],[492,758],[498,572],[498,628],[498,728],[502,632],[508,492],[508,542],[508,548],[512,602],[512,608],[512,748],[512,758],[518,538],[518,548],[522,562],[528,538],[528,572],[528,588],[528,702],[528,748],[532,682],[532,752],[538,508],[538,632],[542,548],[542,592],[542,602],[548,582],[548,592],[548,618]],[[578,502],[578,642],[588,668],[592,492],[592,572],[592,632],[592,652],[592,752],[598,682],[602,538],[608,538],[608,662],[612,502],[612,518],[612,528],[612,552],[612,568],[612,722],[618,578],[618,642],[618,718],[618,762],[622,512],[622,532],[622,608],[622,632],[628,538],[628,612],[628,618],[628,682],[628,718],[632,602],[638,532],[638,772],[642,498],[642,552],[648,538],[648,602],[648,698],[652,518],[652,642],[652,662],[658,578],[662,528],[668,462],[668,478],[668,492],[668,528],[668,698],[672,472],[672,558],[672,618],[678,602],[678,648],[678,752],[682,518],[682,558],[682,668],[688,732],[688,752],[692,488],[698,502],[698,562],[698,698],[702,562],[702,582],[702,632],[708,518],[708,548],[708,618],[708,652],[712,652],[718,512],[718,558],[718,622],[718,652],[718,708],[718,742],[722,602],[728,552],[732,498],[732,672],[742,548],[748,532],[748,568],[752,578],[752,708],[752,718],[758,532],[758,592],[762,598],[762,622],[762,708],[768,492],[768,558],[768,612],[772,502],[778,532],[778,628],[782,492],[788,472],[788,538],[788,622],[792,528],[792,638],[798,522],[802,498],[802,638],[808,512],[818,648]],[[848,612],[852,682],[852,702],[852,742],[858,732],[862,738],[868,722],[872,512],[872,692],[878,542],[878,558],[878,588],[878,632],[878,642],[878,712],[882,538],[882,628],[882,632],[882,692],[882,712],[882,718],[888,568],[892,488],[892,678],[898,492],[898,672],[898,712],[898,728],[902,618],[902,638],[902,708],[902,718],[908,638],[908,658],[918,608],[918,618],[918,628],[918,648],[918,728],[918,732],[922,498],[922,598],[922,658],[922,708],[928,658],[928,678],[928,698],[932,698],[932,738],[938,578],[938,658],[938,702],[938,732],[942,612],[948,572],[948,588],[948,598],[952,512],[952,558],[958,498],[958,568],[958,718],[958,742],[968,682],[968,752],[972,492],[978,518],[982,498],[982,522],[988,502],[992,498],[992,532],[998,518],[998,718],[998,748],[1002,498],[1002,512],[1002,768],[1018,718],[1028,492],[1028,568],[1032,488],[1032,542],[1032,592],[1032,668],[1032,698],[1038,492],[1038,508],[1038,598],[1042,638],[1042,642],[1042,728],[1048,552],[1048,672],[1048,732],[1048,738],[1052,488],[1052,568],[1052,728],[1058,532],[1058,578],[1058,732],[1062,648],[1068,552],[1068,598],[1068,628],[1068,692],[1072,578],[1078,558],[1078,608]],[[1108,568],[1112,712],[1118,728],[1128,502],[1128,722],[1128,762],[1132,578],[1138,582],[1138,588],[1138,698],[1142,518],[1142,648],[1142,682],[1142,752],[1148,528],[1148,672],[1148,688],[1152,568],[1152,668],[1158,582],[1162,472],[1162,588],[1162,602],[1162,668],[1168,498],[1168,518],[1168,522],[1172,488],[1172,582],[1172,692],[1178,522],[1178,688],[1182,518],[1182,588],[1192,522],[1192,542],[1192,582],[1198,722],[1198,732],[1198,748],[1198,752],[1202,482],[1202,732],[1208,622],[1208,662],[1208,692],[1208,732],[1208,738],[1212,578],[1212,712],[1218,472],[1218,512],[1218,592],[1222,562],[1222,612],[1222,622],[1228,562],[1228,628],[1228,648],[1228,742],[1238,558],[1238,588],[1238,742],[1238,768],[1242,568],[1242,758],[1248,528],[1248,632],[1252,518],[1252,718],[1258,522],[1258,662],[1262,772],[1268,512],[1268,552],[1268,618],[1272,532],[1272,652],[1272,682],[1278,498],[1282,512],[1282,728],[1292,678],[1292,692],[1298,538],[1302,508],[1302,738],[1302,752],[1308,642],[1308,668],[1308,758],[1308,762],[1312,508],[1318,758],[1322,608],[1322,742],[1328,642],[1328,662],[1328,678],[1328,708],[1328,728],[1328,768],[1338,518],[1338,642],[1342,558],[1342,562],[1342,618],[1342,718],[1342,722],[1352,712]],[[1372,732],[1378,612],[1378,718],[1382,568],[1382,632],[1388,562],[1388,578],[1388,652],[1392,592],[1398,582],[1398,672],[1398,752],[1402,528],[1402,612],[1402,638],[1408,472],[1412,502],[1412,522],[1412,768],[1418,528],[1422,482],[1422,538],[1422,568],[1428,518],[1428,558],[1428,572],[1428,638],[1428,708],[1428,768],[1432,558],[1432,758],[1438,658],[1442,518],[1442,632],[1448,532],[1448,732],[1452,658],[1452,682],[1458,688],[1462,482],[1462,592],[1462,612],[1462,618],[1462,762],[1468,672],[1468,758],[1472,572],[1472,598],[1472,712],[1478,548],[1478,658],[1478,672],[1478,728],[1482,498],[1482,542],[1482,548],[1482,572],[1488,618],[1488,632],[1488,722],[1492,698],[1492,748],[1498,532],[1502,562],[1502,578],[1508,488],[1512,588],[1512,742],[1518,582],[1522,512],[1522,602],[1522,722],[1522,748],[1532,568],[1532,708],[1532,718],[1538,588],[1538,622],[1538,712],[1542,528],[1542,558],[1542,612],[1542,702],[1542,728],[1548,488],[1548,508],[1548,692],[1552,562],[1552,698],[1558,542],[1558,572],[1558,602],[1558,618],[1562,542],[1562,552],[1562,698],[1562,708],[1568,618],[1568,732],[1572,478],[1572,502],[1578,488],[1578,632],[1582,562],[1582,578],[1582,672],[1588,598],[1592,502],[1592,582],[1602,582]],[[312,832],[318,852],[322,778],[322,898],[338,862],[342,772],[342,832],[362,832],[368,812],[378,782],[378,808],[378,868],[382,802],[382,842],[388,858],[398,822],[408,892],[412,882],[422,798],[428,842],[448,868],[452,812],[458,792],[482,872],[508,838],[508,888],[512,902],[518,872],[518,882],[528,862],[532,872],[552,818],[568,782],[568,878],[578,828],[578,842],[582,782],[588,868],[592,798],[598,838],[598,842],[602,768],[602,802],[608,852],[622,848],[638,812],[648,868],[658,842],[658,862],[688,802],[688,832],[692,892],[702,868],[708,832],[712,802],[712,832],[712,888],[718,842],[718,872],[722,882],[728,858],[732,782],[748,872],[752,822],[762,848],[782,842],[802,868],[802,882],[808,772],[812,788],[818,768],[818,858],[832,868],[852,892],[852,902],[882,828],[888,858],[892,798],[942,828],[962,848],[1022,882],[1022,888],[1028,852],[1038,808],[1048,792],[1048,868],[1052,828],[1052,842],[1068,888],[1072,878],[1078,808],[1078,818],[1088,828],[1092,848],[1098,768],[1102,778],[1128,848],[1132,788],[1132,808],[1142,822],[1142,848],[1148,842],[1152,808],[1152,852],[1168,832],[1172,788],[1182,768],[1182,848],[1198,872],[1202,818],[1202,872],[1222,812],[1228,862],[1242,808],[1262,782],[1268,802],[1268,858],[1278,872],[1288,852],[1288,878],[1292,858],[1292,878],[1298,788],[1302,848],[1318,852],[1322,772],[1322,872],[1338,838],[1338,882],[1388,842],[1392,858],[1408,848],[1418,798],[1418,892],[1422,842],[1428,818],[1442,772],[1442,868],[1442,888],[1452,818],[1452,902],[1458,792],[1492,802],[1492,812],[1512,882],[1518,828],[1528,768],[1528,772],[1528,792],[1532,822],[1538,842],[1538,862],[1538,878],[1562,838],[1568,822],[1568,832],[1568,878],[1592,822],[1592,848],[1598,888]]];
+const I18_TXT = '000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111000000000000000000000000000000000000000000000000000000111111111100010111000011100110111000011111110111011100000001111111111111111111001011111111111011011111111111111101100001111111111111111111000011111111111000011111111111111101000000000000111111111100000000101111111000011111110111111000000000000000000010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
+
+const CATS = [
+  { n: 1, topic: '面對未來的不確定，迷茫、不知道該怎麼辦', gold: '過去心不可得，現在心不可得，未來心不可得。', pin: '一體同觀分第十八', mean: '不必困在過去，也不必急著掌握未來。看見念頭的來去，讓心不被尚未發生的事困住，專注在眼前的這一刻。', kw: ['未來','迷茫','迷惘','不確定','怎麼辦','前途','焦慮','茫然','以後','過去','後悔'] },
+  { n: 2, topic: '放不下，抗拒失去與變化', gold: '一切有為法，如夢幻泡影，如露亦如電，應作如是觀。', pin: '應化非真分第三十二', mean: '一切都在流動、變化。允許事物離開，才看得見此刻手中真正擁有的。', kw: ['放不下','失去','分手','離開','改變','變化','懷念','回不去','失戀','捨不得'] },
+  { n: 3, topic: '追求完美、害怕失敗，過度在意成果得失', gold: '應無所住而生其心。', pin: '莊嚴淨土分第十', mean: '把心放在做事本身，而不是黏在結果上。不執著成敗，心反而更自由。', kw: ['完美','失敗','成果','成績','結果','考試','輸','得失','表現'] },
+  { n: 4, topic: '自我懷疑，被外在標準定義', gold: '無我相，無人相，無眾生相，無壽者相。', pin: '正信希有分第六', mean: '你不是別人眼中的標籤。放下比較的尺，才能看見原本的自己。', kw: ['自我懷疑','平庸','不夠好','眼光','比較','自卑','價值','認同','普通','別人怎麼看'] },
+  { n: 5, topic: '面對困惑與新的觀念，難以建立理解與信心', gold: '信心清淨，則生實相。', pin: '離相寂滅分第十四', mean: '理解需要時間。心安靜下來、不急著下定論，真正的理解自然浮現。', kw: ['困惑','不懂','理解','信心','相信','新的','看不懂','學不會'] },
+  { n: 6, topic: '資訊繁雜，被既有觀念與方法困住', gold: '法尚應捨，何況非法。', pin: '正信希有分第六', mean: '方法像渡河的筏，過了河就該放下。別讓工具與舊觀念，反過來困住你。', kw: ['資訊','卡住','框架','方法','太多','思考','想不通','觀念','固執'] },
+  { n: 7, topic: '人際衝突、溝通不良，只看見表面而產生誤解', gold: '凡所有相，皆是虛妄。', pin: '如理實見分第五', mean: '眼前所見只是表象。多一點停頓與好奇，誤解就少一點。', kw: ['人際','衝突','吵架','溝通','朋友','同事','家人','關係'] },
+  { n: 8, topic: '付出之後期待回報', gold: '菩薩於法，應無所住，行於布施。', pin: '妙行無住分第四', mean: '付出本身就是完整的。不把回報當作條件，給予才會輕盈。', kw: ['付出','回報','收穫','努力','白費','不值得','感謝'] },
+  { n: 9, topic: '想有所作為卻不知道如何安頓自己', gold: '應如是住，如是降伏其心。', pin: '善現啟請分第二', mean: '心需要方向，也需要懂得放下執著。確立想走的方向，踏實付諸行動，卻不必被自我期待與結果限制。', kw: ['安頓','初心','作為','開始','靜不下','定不下','執念','抓緊','煩躁','心很亂','想做','夢想','人生'] },
+  { n: 10, topic: '受到批評、誤解或不公對待', gold: '知一切法無我，得成於忍。', pin: '不受不貪分第二十八', mean: '批評與誤解是外在的風。不把它當成「我」，就能在忍耐中長出力量。', kw: ['批評','誤會','誤解','不公','委屈','被罵','忍','冤枉','針對'] },
+  // 新加的經句（解析文字為暫定稿，請再確認）
+  { n: 18, topic: '被名稱與標籤框住，只看見事物表面的樣子', gold: '如來說世界，非世界，是名世界。', pin: '一合理相分第三十', mean: '「世界」只是一個名字。名字之下的真實一直在流動；靠近一點、慢慢看，才看得清它原本的樣子。', kw: ['標籤','定義','名字','名稱','世界','真相','看不清','看不透','表面','表象','模糊','分不清'] }
+];
+const SUTRAS = ['過去心不可得，現在心不可得，未來心不可得。', '一切有為法，如夢幻泡影，如露亦如電，應作如是觀。', '應無所住而生其心。', '無我相，無人相，無眾生相，無壽者相。', '信心清淨，則生實相。', '法尚應捨，何況非法。', '凡所有相，皆是虛妄。', '菩薩於法，應無所住行於布施。', '應如是住，如是降伏其心。', '知一切法無我，得成於忍。', '若見諸相非相，即見如來。', '不取於相，如如不動。', '如來者，無所從來，亦無所去。', '若以色見我，以音聲求我，是人行邪道，不能見如來。', '一切賢聖，皆以無為法而有差別。', '如來所得阿耨多羅三藐三菩提，於是中無實無虛。', '不應取法，不應取非法。', '如來說世界，非世界，是名世界。', '不應住色生心，不應住聲香味觸法生心。', '若心有住，則為非住。', '不驚、不怖、不畏。'];
+// 已完成的互動：經句編號 → 互動種類
+const INTERACTIONS = { 1: 'clock', 2: 'bubble', 18: 'blur' };
+// 還沒有互動的類別，暫時導向意思最接近的已完成互動（新互動做好後，在這裡改成它自己的編號）
+const ROUTE = { 1: 1, 2: 2, 3: 1, 4: 18, 5: 18, 6: 2, 7: 18, 8: 2, 9: 1, 10: 18, 18: 18 };
+const CHIPS = ['未來迷茫', '思考卡住，沒有方向', '害怕失敗', '為什麼付出努力卻都沒有收穫', '在意別人眼光'];
+const HINTS = {
+  clock: { hand: '伸出食指，沿著外圈的點畫一整圈，時針會一格一格走', mouse: '按住滑鼠，沿著外圈的點拖曳一整圈', anim: 'hOrbit' },
+  bubble: { hand: '把手伸向文字，碰到的字會化成泡泡散去', mouse: '把滑鼠移到文字上，讓每個字化成泡泡散去', anim: 'hTap' },
+  blur: { hand: '把手靠近畫面，慢慢移動，看清楚每一段文字', mouse: '移動滑鼠，看清楚每一段文字', anim: 'hSweep' }
+};
+const pad = (n) => String(n).padStart(2, '0');
+const brk = (s) => s.replace(/，/g, '，\n').replace(/。$/, '');
+const catOf = (n) => CATS.find((c) => c.n === n) || CATS[0];
+
+function classify(text) {
+  let best = 0, score = 0;
+  CATS.forEach((c) => {
+    const s = c.kw.reduce((a, k) => a + (text.indexOf(k) >= 0 ? 1 : 0), 0);
+    if (s > score) { score = s; best = c.n; }
+  });
+  if (!best) { // 沒有關鍵字命中：用問題文字決定，讓三個互動輪流出現
+    let h = 0; for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    best = [1, 2, 18][h % 3];
+  }
+  return { cat: best, got: ROUTE[best] || 1 };
+}
+
+// ===================== 首頁 3D 文字圓環 =====================
+const isCJK = (c) => /[　-鿿＀-￯㄀-ㄯ]/.test(c);
+function adv(c, sg) { if (sg.mono) return sg.f * 0.6; if (isCJK(c)) return sg.f * 1.04; if (c === ' ') return sg.f * 0.35; return sg.f * 0.62; }
+function band(rows, R) {
+  const C = 2 * Math.PI * R, out = [];
+  rows.forEach((row) => {
+    const unit = []; let uLen = 0;
+    row.segs.forEach((sg) => {
+      if (sg.line) { const n = Math.max(1, Math.round(sg.line / 0.45)); for (let k = 0; k < n; k++) unit.push({ line: true, a: sg.line / n, sg }); uLen += sg.line; }
+      else [...sg.t].forEach((c) => { const a = adv(c, sg); unit.push({ c, a, sg }); uLen += a; });
+      uLen += sg.gap || 0; unit.push({ gap: sg.gap || 0 });
+    });
+    const reps = Math.max(1, Math.floor(C / uLen)), extra = (C - reps * uLen) / (reps * row.segs.length);
+    let acc = row.phase || 0;
+    for (let r = 0; r < reps; r++) unit.forEach((u) => {
+      if (u.gap !== undefined) { acc += u.gap + extra; return; }
+      const sg = u.sg, deg = (acc + u.a / 2) / C * 360, y = row.y + (sg.dy || 0);
+      const place = `transform:rotateY(${deg.toFixed(2)}deg) translateZ(${R}cqw)`;
+      const base = u.line
+        ? `position:absolute;left:${(-u.a / 2 - 0.02).toFixed(3)}cqw;top:${(y - 0.07).toFixed(3)}cqw;width:${(u.a + 0.04).toFixed(3)}cqw;height:.14cqw;background:${sg.color};`
+        : `position:absolute;left:${(-u.a / 2).toFixed(3)}cqw;top:${(y - sg.f / 2).toFixed(3)}cqw;width:${u.a.toFixed(3)}cqw;height:${sg.f}cqw;line-height:1;text-align:center;font-size:${sg.f}cqw;font-family:${sg.mono ? MONO : ZEV};font-weight:${sg.w || 400};font-style:${sg.it ? 'italic' : 'normal'};color:${sg.color};white-space:pre;`;
+      out.push({ ch: u.line ? '' : u.c, style: base + 'backface-visibility:hidden;-webkit-backface-visibility:hidden;' + place });
+      out.push({ ch: u.line ? '' : u.c, style: base + `opacity:${row.back};` + place.replace(`translateZ(${R}cqw)`, `translateZ(${(R - 0.05).toFixed(2)}cqw)`) });
+      acc += u.a;
+    });
+  });
+  return out;
+}
+const NAME_RING = band([
+  { y: -1.55, back: 0.22, segs: [{ t: '你ㄟ名字', f: 2.4, w: 500, color: '#111', gap: 1.7 }] },
+  { y: 1.35, back: 0.25, phase: 3, segs: [{ t: "What's your name?", f: 1.2, mono: true, it: true, w: 700, color: GOLD, gap: 2.4 }, { t: '(OOO)(XXX)', f: 1.55, mono: true, w: 700, color: GOLD, gap: 2.4 }] }
+], 22);
+const ASK_RING = band([
+  { y: -1.75, back: 0.25, segs: [{ t: '問我', f: 2.7, w: 500, color: '#FFFFFF', gap: 1.3 }] },
+  { y: 1.35, back: 0.3, phase: 2, segs: [{ t: 'Ask me anything', f: 1.2, mono: true, it: true, w: 700, color: GOLD, gap: 0.5 }, { line: 6, color: GOLD, gap: 0 }, { t: '→', f: 1.3, w: 700, color: GOLD, gap: 0.7 }, { t: '??????', f: 1.9, mono: true, w: 700, color: GOLD, gap: 2.6 }] }
+], 19.5);
+const beadRing = (n, color, sz, rad) => Array.from({ length: n }, (_, i) => {
+  const a = i / n * Math.PI * 2;
+  return { style: `position:absolute;left:${(50 + Math.cos(a) * rad).toFixed(2)}%;top:${(50 + Math.sin(a) * rad).toFixed(2)}%;width:${sz}%;height:${sz}%;transform:translate(-50%,-50%);border-radius:50%;background:${color};opacity:${color === '#FFFFFF' && n === 12 ? (0.25 + i / 16).toFixed(2) : 1}` };
+});
+const BEADS = beadRing(12, '#FFFFFF', 14, 40);
+const BEADS_FULL = Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return { style: `position:absolute;left:${(50 + Math.cos(a) * 40).toFixed(2)}%;top:${(50 + Math.sin(a) * 40).toFixed(2)}%;width:15%;height:15%;transform:translate(-50%,-50%);border-radius:50%;background:#FFFFFF` }; });
+const DONE_BEADS = Array.from({ length: 18 }, (_, i) => { const a = i / 18 * Math.PI * 2; return { style: `position:absolute;left:${(50 + Math.cos(a) * 46).toFixed(2)}%;top:${(50 + Math.sin(a) * 46).toFixed(2)}%;width:6%;height:6%;transform:translate(-50%,-50%);border-radius:50%;background:${GOLD}` }; });
+
+// ===================== MediaPipe 手部辨識 =====================
+const MP_VER = '0.10.14';
+const MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@' + MP_VER;
+const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+let HL = null, HL_P = null;
+function loadHands() {
+  if (HL) return Promise.resolve(HL);
+  if (HL_P) return HL_P;
+  HL_P = (async () => {
+    const mod = await import(MP_BASE + '/vision_bundle.mjs');
+    const files = await mod.FilesetResolver.forVisionTasks(MP_BASE + '/wasm');
+    const opts = (d) => ({ baseOptions: { modelAssetPath: MP_MODEL, delegate: d }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+    try { HL = await mod.HandLandmarker.createFromOptions(files, opts('GPU')); }
+    catch (e) { HL = await mod.HandLandmarker.createFromOptions(files, opts('CPU')); }
+    return HL;
+  })();
+  HL_P.catch(() => { HL_P = null; });
+  return HL_P;
+}
+const HAND_LINKS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const IMGS = {};
+function img(src) { if (!IMGS[src]) { const im = new Image(); im.decoding = 'async'; im.src = src; IMGS[src] = im; } return IMGS[src]; }
+const ready = (im) => im && im.complete && im.naturalWidth > 0;
+const wrap = (d) => { while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    ['videoRef', 'lmRef', 'stageRef', 'rotorRef', 'ghost1Ref', 'ghost2Ref', 'ghost3Ref', 'ghost4Ref', 'arcRef', 'bubRef', 'blurRef', 'cursorRef', 'gooRef', 'doneRef', 'doneArcRef', 'blurImgRef', 'sharpImgRef', 'i2r0', 'i2r1', 'i2r2', 'i2r3', 'i2r4', 'i2r5', 'i2r6'].forEach((k) => { this[k] = React.createRef(); });
+    this.state = { screen: 'intro', name: '', q: '', cat: 1, got: 1, phase: 'load', chip: -1, nameErr: false, qErr: false, veil: false, veilColor: '#FFFFFF', aboutOpen: false, listOpen: false,
+      cam: 'idle', hands: 'idle', handOn: false, hintBig: true, prog: 0, ixDone: false, regions: [false, false, false], steps: 0, tStart: 0, tDir: 1 };
+    this._tick = this._tick.bind(this);
+  }
+  componentDidMount() {}
+  // 互動用的圖檔放在頁面裡的隱藏 <img>（網址由頁面處理），畫布直接畫這些元素
+  el(k) { return this[k] && this[k].current; }
+  componentWillUnmount() { this.leaveInteract(); [this._vt, this._vt2, this._t1, this._t2, this._t3, this._cp, this._hb].forEach(clearTimeout); }
+
+  goTo(screen, extra, after) {
+    const dark = screen === 'question' || screen === 'search';
+    [this._vt, this._vt2].forEach(clearTimeout);
+    if (this.state.screen === 'interact' && screen !== 'interact') this.leaveInteract();
+    this.setState({ veil: true, veilColor: dark ? '#000000' : '#FFFFFF', aboutOpen: false, listOpen: false });
+    this._vt = setTimeout(() => {
+      this.setState(Object.assign({ screen }, extra || {}));
+      this._vt2 = setTimeout(() => { this.setState({ veil: false }); if (after) after(); }, 80);
+    }, 430);
+  }
+  // 問題送出後：檢索 → 本次得到 → 放大進入互動
+  runGot(got, extra) {
+    [this._t1, this._t2, this._t3].forEach(clearTimeout);
+    this.goTo('search', Object.assign({ got, phase: 'load' }, extra || {}));
+    this._t1 = setTimeout(() => this.setState({ phase: 'got' }), 430 + 2600);
+    this._t2 = setTimeout(() => this.setState({ phase: 'zoom' }), 430 + 2600 + 1700);
+    this._t3 = setTimeout(() => {
+      this.setState({ screen: 'interact', veil: true, veilColor: '#FFFFFF', hintBig: true, prog: 0, steps: 0, ixDone: false, regions: [false, false, false] });
+      setTimeout(() => { this.setState({ veil: false }); this.enterInteract(); }, 120);
+    }, 430 + 2600 + 1700 + 1350);
+  }
+
+  // ===================== 互動：鏡頭 + 手部 + 每一種互動的狀態 =====================
+  kind() { return INTERACTIONS[this.state.got] || 'clock'; }
+  enterInteract() {
+    this.leaveInteract();
+    const k = this.kind();
+    this._ix = { kind: k, t0: performance.now(), last: performance.now(), hand: null, handT: 0, mouse: null, pt: null, sm: null, engaged: false };
+    if (k === 'clock') Object.assign(this._ix, { phi: -90, prev: null, D: 0, D0: null, dir: 1, ang: -90, anim: null, lastStep: 0, hist: [] });
+    if (k === 'bubble') Object.assign(this._ix, { units: I2.map(() => ({ f: 0, a: 1, mode: 'idle', t: 0, bubs: [] })), done: 0 });
+    if (k === 'blur') Object.assign(this._ix, { mask: null, cov: null, txt: null, reveal: 0 });
+    this._ix.dwell = 0;
+    clearTimeout(this._hb); this._hb = setTimeout(() => this.setState({ hintBig: false }), 6000);
+    this._raf = requestAnimationFrame(this._tick);
+    this.startCam();
+  }
+  leaveInteract() {
+    cancelAnimationFrame(this._raf); this._raf = 0; clearTimeout(this._hb);
+    if (this._stream) { this._stream.getTracks().forEach((t) => t.stop()); this._stream = null; }
+    this._ix = null;
+  }
+  async startCam() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.setState({ cam: 'none' }); return; }
+    this.setState({ cam: 'starting' });
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      if (!this._ix) { s.getTracks().forEach((t) => t.stop()); return; }
+      this._stream = s;
+      const v = this.videoRef.current; if (v) { v.muted = true; v.srcObject = s; try { await v.play(); } catch (e) {} }
+      this.setState({ cam: 'on', hands: HL ? 'ready' : 'loading' });
+      loadHands().then(() => this.setState({ hands: 'ready' }), () => this.setState({ hands: 'failed' }));
+    } catch (e) { this.setState({ cam: 'denied' }); }
+  }
+  // 滑鼠／觸控：鏡頭或手部辨識無法使用時的替代操作
+  setMouse(e, down) {
+    if (!this._ix) return;
+    const m = this._ix.mouse || {}; m.x = e.clientX; m.y = e.clientY; m.t = performance.now();
+    if (down !== undefined) m.down = down; this._ix.mouse = m;
+  }
+
+  _tick(now) {
+    const ix = this._ix; if (!ix) return;
+    this._raf = requestAnimationFrame(this._tick);
+    const dt = Math.min(0.05, (now - ix.last) / 1000); ix.last = now;
+    const v = this.videoRef.current, W = window.innerWidth, H = window.innerHeight;
+    // 1) 手部辨識
+    let lmPts = null;
+    if (HL && v && v.readyState >= 2 && v.videoWidth && v.currentTime !== ix.vt) {
+      ix.vt = v.currentTime;
+      try {
+        const r = HL.detectForVideo(v, now);
+        const s = Math.max(W / v.videoWidth, H / v.videoHeight), dw = v.videoWidth * s, dh = v.videoHeight * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
+        if (r && r.landmarks && r.landmarks[0]) {
+          lmPts = r.landmarks[0].map((p) => ({ x: ox + (1 - p.x) * dw, y: oy + p.y * dh }));
+          ix.hand = lmPts[8]; ix.handT = now; ix.lm = lmPts;
+        }
+      } catch (e) {}
+    }
+    const handLive = ix.hand && now - ix.handT < 350;
+    if (!handLive) ix.lm = null;
+    if (handLive !== this.state.handOn) this.setState({ handOn: handLive });
+    const mouseLive = ix.mouse && now - ix.mouse.t < 2500;
+    const raw = handLive ? ix.hand : mouseLive ? ix.mouse : null;
+    if (raw) { if (!ix.sm) ix.sm = { x: raw.x, y: raw.y }; const k = handLive ? 0.45 : 0.8; ix.sm.x += (raw.x - ix.sm.x) * k; ix.sm.y += (raw.y - ix.sm.y) * k; }
+    else ix.sm = null;
+    ix.pt = ix.sm; ix.fromHand = handLive; ix.pressed = handLive || !!(ix.mouse && ix.mouse.down);
+    // 2) 手部骨架與游標（互動 18 不顯示，畫面只留檔案中的物件）
+    const showAids = ix.kind !== 'blur';
+    const lc = this.lmRef.current;
+    if (lc) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (lc.width !== Math.round(W * dpr)) { lc.width = Math.round(W * dpr); lc.height = Math.round(H * dpr); }
+      const g = lc.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      if (ix.lm && showAids) {
+        g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath();
+        HAND_LINKS.forEach(([a, b]) => { g.moveTo(ix.lm[a].x, ix.lm[a].y); g.lineTo(ix.lm[b].x, ix.lm[b].y); }); g.stroke();
+      }
+    }
+    const cur = this.cursorRef.current;
+    if (cur) { if (ix.pt && showAids) { cur.style.transform = `translate(${ix.pt.x.toFixed(1)}px,${ix.pt.y.toFixed(1)}px) scale(${ix.pressed ? 1 : 0.7})`; cur.style.opacity = '1'; } else cur.style.opacity = '0'; }
+    // 3) 互動
+    const st = this.stageRef.current; if (!st) return;
+    const R = st.getBoundingClientRect(), cq = R.width / 100;
+    try {
+      if (ix.kind === 'clock') this.tickClock(ix, R, cq, dt, now);
+      else if (ix.kind === 'bubble') this.tickBubble(ix, R, cq, dt, now);
+      else this.tickBlur(ix, R, cq, dt, now);
+    } catch (e) { if (!ix.err) { ix.err = 1; console.warn('interaction', e); } }
+    // 4) 完成後：手停在「完整解析」上約 1.3 秒即前往（也可以直接點）
+    if (this.state.ixDone) {
+      const b = this.doneRef.current, arc = this.doneArcRef.current;
+      if (b && ix.pt) {
+        const r = b.getBoundingClientRect(), inside = Math.hypot(ix.pt.x - (r.left + r.width / 2), ix.pt.y - (r.top + r.height / 2)) < r.width * 0.62;
+        ix.dwell = inside ? ix.dwell + dt : Math.max(0, ix.dwell - dt * 2);
+      } else ix.dwell = Math.max(0, (ix.dwell || 0) - dt * 2);
+      if (arc) arc.setAttribute('stroke-dasharray', `${Math.min(1, ix.dwell / 1.3).toFixed(3)} 1`);
+      if (ix.dwell >= 1.3 && !ix.leaving) { ix.leaving = true; this.toAnalysis(); }
+    }
+  }
+  engage() { if (this.state.hintBig) { clearTimeout(this._hb); this._hb = setTimeout(() => this.setState({ hintBig: false }), 900); } }
+  finish() { if (!this.state.ixDone) this.setState({ ixDone: true, hintBig: false }); }
+  toAnalysis() { this.goTo('analysis'); }
+
+  // ---- 互動 1：用手勢轉動時針。時針一格一格走：每到一個點明顯停頓，移動時留下殘影；走滿 12 格完成 ----
+  tickClock(ix, R, cq, dt, now) {
+    const cx = R.left + R.width * 0.5, cy = R.top + R.height * 0.54;
+    if (ix.pt && ix.pressed) {
+      const dx = ix.pt.x - cx, dy = ix.pt.y - cy, r = Math.hypot(dx, dy) / cq;
+      if (r > 5 && r < 36) {
+        const a = Math.atan2(dy, dx) * 180 / Math.PI;
+        if (ix.prev !== null) { const d = wrap(a - ix.prev); if (Math.abs(d) < 45) { ix.phi += d; if (Math.abs(d) > 0.4) this.engage(); } }
+        ix.prev = a;
+      } else ix.prev = null;
+    } else ix.prev = null;
+    const T = Math.round((ix.phi + 90) / 30);
+    if (!ix.anim && T !== ix.D && now - ix.lastStep > 420) {
+      const sg = Math.sign(T - ix.D);
+      if (ix.D0 === null) { ix.D0 = ix.D; ix.dir = sg; }
+      ix.anim = { from: ix.ang, to: -90 + (ix.D + sg) * 30, t0: now, dur: 300 }; ix.D += sg;
+    }
+    if (ix.anim) {
+      const k = Math.min(1, (now - ix.anim.t0) / ix.anim.dur), c1 = 1.9, c3 = c1 + 1, e = 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2);
+      ix.ang = ix.anim.from + (ix.anim.to - ix.anim.from) * e;
+      if (k >= 1) { ix.ang = ix.anim.to; ix.anim = null; ix.lastStep = now; }
+    }
+    ix.hist.push([now, ix.ang]); while (ix.hist.length > 2 && now - ix.hist[0][0] > 260) ix.hist.shift();
+    const at = (t) => { for (let i = ix.hist.length - 1; i >= 0; i--) if (ix.hist[i][0] <= t) return ix.hist[i][1]; return ix.hist[0][1]; };
+    const rot = this.rotorRef.current; if (rot) rot.style.transform = `rotate(${ix.ang.toFixed(2)}deg)`;
+    ['ghost1Ref', 'ghost2Ref', 'ghost3Ref', 'ghost4Ref'].forEach((k, i) => {
+      const gEl = this[k].current; if (!gEl) return;
+      const ga = at(now - (i + 1) * 45), sp = Math.min(1, Math.abs(ix.ang - ga) / 5);
+      gEl.style.transform = `rotate(${ga.toFixed(2)}deg)`; gEl.style.opacity = ([0.36, 0.22, 0.13, 0.07][i] * sp).toFixed(3);
+    });
+    const steps = ix.D0 === null ? 0 : Math.max(0, (ix.D - ix.D0) * ix.dir);
+    const arc = this.arcRef.current;
+    if (arc && ix.D0 !== null) {
+      const start = -90 + ix.D0 * 30, p = Math.max(0, Math.min(1, (ix.ang - start) * ix.dir / 360));
+      arc.setAttribute('stroke-dasharray', `${p.toFixed(4)} 1`);
+      arc.setAttribute('transform', `rotate(${start.toFixed(2)} 800 486) translate(800 486) scale(1 ${ix.dir}) translate(-800 -486)`);
+    }
+    if (steps !== this.state.steps) this.setState({ steps, tStart: ix.D0 || 0, tDir: ix.dir });
+    if (steps >= 12 && !ix.anim) this.finish();
+  }
+
+  // ---- 互動 2：碰到的字先融化，化成白色圓泡泡，泡泡彼此沾黏結成一團，停留一下再消散成一顆顆泡泡；手離開後字慢慢回來 ----
+  tickBubble(ix, R, cq, dt, now) {
+    const cv = this.bubRef.current; if (!cv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(R.width * dpr), ch = Math.round(R.height * dpr);
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    const g = cv.getContext('2d'), sc = cw / 1920; g.clearRect(0, 0, cw, ch);
+    const ink = (this.props.ixInk ?? '白') !== '黑' ? '#FFFFFF' : '#000000';
+    const sheets = I2.map((u, i) => this.el('i2r' + i)); if (!sheets.every(ready)) return;
+    const p = ix.pt ? { x: (ix.pt.x - R.left) / R.width * 1920, y: (ix.pt.y - R.top) / R.height * 1080 } : null;
+    // 手勢的移動方向與速度（合成座標 px/秒），泡泡會順著這個方向被帶走
+    if (!ix.hv) ix.hv = { x: 0, y: 0 };
+    if (p && ix.lastP && dt > 0) { const vx = (p.x - ix.lastP.x) / dt, vy = (p.y - ix.lastP.y) / dt, k = Math.min(1, dt * 10); ix.hv.x += (Math.max(-2500, Math.min(2500, vx)) - ix.hv.x) * k; ix.hv.y += (Math.max(-2500, Math.min(2500, vy)) - ix.hv.y) * k; }
+    else { ix.hv.x *= 0.9; ix.hv.y *= 0.9; }
+    ix.lastP = p;
+    const t = (now - ix.t0) / 1000, all = [];
+    const big = (u) => u.h > 250;
+    const pull = (u, q) => [q[0], q[1]]; // 不收攏：泡泡留在字原本的位置，靠沾黏連成一團
+    const spawn = (u, i, delay, from, home) => { const q = from || I2_PTS[i][(Math.random() * I2_PTS[i].length) | 0], h = home || pull(u, q); return { hx: h[0], hy: h[1], x: q[0] + (Math.random() - 0.5) * 6, y: q[1] + (Math.random() - 0.5) * 6, R: (big(u) ? 11 : 7.5) + Math.random() * (big(u) ? 13 : 8), r: 0, age: -delay, hold: 0.6 + Math.random() * 0.8, vx: 0, vy: 0, ph: Math.random() * 6.28 }; };
+    I2.forEach((u, i) => {
+      const s = ix.units[i], padd = 18;
+      const inside = p && p.x > u.x - padd && p.x < u.x + u.w + padd && p.y > u.y - padd && p.y < u.y + u.h + padd;
+      if (s.mode === 'idle' && inside) { s.mode = 'melt'; s.t = now; this.engage(); }
+      if (s.mode === 'melt') {
+        s.f = Math.min(20, s.f + dt * 30); s.a = s.f < 13 ? 1 : Math.max(0, 1 - (s.f - 13) / 7);
+        if (s.f >= 10 && !s.bubs.length) { s.bubs = I2_PTS[i].map((q) => spawn(u, i, Math.random() * 0.25, q)); I2_PTS[i].forEach((q, k) => { if (k % 2 === 0) s.bubs.push(spawn(u, i, Math.random() * 0.35)); }); }
+        if (s.f >= 20) { s.mode = 'cloud'; s.t = now; }
+      } else if (s.mode === 'cloud') {
+        if (now - s.t > 450) { s.mode = 'fly'; s.t = now; const ccx = u.x + u.w / 2, ccy = u.y + u.h / 2;
+          s.bubs.forEach((b) => { const dx = b.x - ccx, dy = b.y - ccy, dl = Math.hypot(dx, dy) || 1, sp = 20 + Math.random() * 55; b.vx = dx / dl * sp + ix.hv.x * 0.45; b.vy = dy / dl * sp - 15 - Math.random() * 25 + ix.hv.y * 0.45; b.life = 2 + Math.random() * 1.4; b.fa = 0; if (b.r < 1) b.r = b.R * 0.7; }); }
+      } else if (s.mode === 'fly') {
+        if (!s.bubs.length) { s.mode = 'gone'; s.t = now; ix.done |= 1 << i; }
+      } else if (s.mode === 'gone') { if (!inside && now - s.t > 2600) { s.mode = 'back'; s.f = 20; } }
+      else if (s.mode === 'back') { s.f -= dt * 24; s.a = Math.min(1, (20 - s.f) / 7); if (s.f <= 0) { s.f = 0; s.a = 1; s.mode = 'idle'; } }
+      // 泡泡的生命週期：雲的階段反覆「長大→停留→縮小→換位置再長出」；飄散階段一路飄走並縮小消失
+      s.bubs = s.bubs.filter((b) => {
+        b.age += dt;
+        if (s.mode === 'fly') {
+          b.fa += dt; const sep = Math.min(1, Math.max(0, (b.fa - 0.08) / 0.55)), sepE = sep * sep * (3 - 2 * sep);
+          b.vy -= 8 * dt;
+          if (p) { const w = Math.exp(-Math.hypot(b.x - p.x, b.y - p.y) / 300) + 0.2; b.vx += ix.hv.x * w * dt * 2.4; b.vy += ix.hv.y * w * dt * 2.4; }
+          b.vx *= 1 - dt * 0.8; b.vy *= 1 - dt * 0.8;
+          b.x += (b.vx * sepE + Math.sin(b.fa * 2.2 + b.ph) * 9 * sepE) * dt; b.y += (b.vy * sepE - 22 * (1 - sepE)) * dt;
+          const k = b.fa / b.life; b.r = Math.max(0, (b.r > 0 ? b.r : b.R) * (k < 0.75 ? 1 + dt * 0.18 : 1 - dt * 3.5)); if (k > 0.88 && Math.random() < dt * 5) return false;
+          return b.fa < b.life && b.r > 0.6;
+        }
+        { const kk = Math.min(1, dt * (s.mode === 'cloud' ? 3 : 1.4)); b.x += (b.hx + Math.sin(b.age * 2 + b.ph) * 2 - b.x) * kk; b.y += (b.hy + Math.cos(b.age * 1.7 + b.ph) * 2 - b.y) * kk; }
+        if (b.age < 0) { b.r = 0; return true; }
+        const gr = 0.28, sh = 0.28, cyc = gr + b.hold + sh;
+        if (b.age < gr) b.r = b.R * (1 - Math.pow(1 - b.age / gr, 3));
+        else if (b.age < gr + b.hold) b.r = b.R * (1 + 0.04 * Math.sin((b.age + b.ph) * 7));
+        else if (b.age < cyc) b.r = b.R * (1 - (b.age - gr - b.hold) / sh);
+        else { Object.assign(b, spawn(u, i, 0, [b.hx, b.hy], [b.hx, b.hy])); }
+        return true;
+      });
+      s.bubs.forEach((b) => { if (b.r > 0.5) all.push(b); });
+      // 字：閒置時微微流動；觸碰後播放 AE 的融化畫格
+      if (s.a <= 0.01) return;
+      const fi = Math.max(0, Math.min(u.n - 1, Math.round(s.f)));
+      const sx = (fi % u.cols) * u.w, sy = Math.floor(fi / u.cols) * u.h;
+      const wob = s.mode === 'idle' ? 1 : 0.3, ox = Math.sin(t * 1.1 + i * 1.7) * 3 * wob, oy = Math.sin(t * 1.4 + i) * 2.5 * wob, k2 = 1 + Math.sin(t * 1.7 + i * 0.8) * 0.012 * wob;
+      const dw = u.w * k2, dh = u.h * (2 - k2);
+      const ddx = (u.x + ox - (dw - u.w) / 2) * sc, ddy = (u.y + oy - (dh - u.h) / 2) * sc, ddw = dw * sc, ddh = dh * sc;
+      g.globalAlpha = s.a;
+      if (ink === '#000000') g.drawImage(sheets[i], sx, sy, u.w, u.h, ddx, ddy, ddw, ddh);
+      else { // 白字：先把畫格畫到暫存畫布再上色
+        const T = ix.tint || (ix.tint = document.createElement('canvas')), tw = Math.ceil(ddw), th = Math.ceil(ddh);
+        if (T.width < tw) T.width = tw; if (T.height < th) T.height = th;
+        const tg = T.getContext('2d'); tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, T.width, T.height);
+        tg.drawImage(sheets[i], sx, sy, u.w, u.h, 0, 0, ddw, ddh); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = ink; tg.fillRect(0, 0, tw, th); tg.globalCompositeOperation = 'source-over';
+        g.drawImage(T, 0, 0, tw, th, ddx, ddy, tw, th);
+      }
+      g.globalAlpha = 1;
+    });
+    // 泡泡：單純的白色圓，畫在另一張套了「沾黏」濾鏡的畫布上——靠得近的泡泡會黏成一團，分開後又變回一顆顆泡泡
+    const gc = this.gooRef.current;
+    if (gc) {
+      if (gc.width !== cw || gc.height !== ch) { gc.width = cw; gc.height = ch; }
+      const gg = gc.getContext('2d'); gg.clearRect(0, 0, cw, ch);
+      if (all.length) { gg.fillStyle = '#FFFFFF'; gg.beginPath(); all.forEach((b) => { gg.moveTo(b.x * sc + b.r * sc, b.y * sc); gg.arc(b.x * sc, b.y * sc, b.r * sc, 0, Math.PI * 2); }); gg.fill(); }
+    }
+    let c = 0; for (let i = 0; i < 7; i++) if (ix.done & (1 << i)) c++;
+    if (c !== this.state.prog) this.setState({ prog: c });
+    if (c >= 7) this.finish();
+  }
+
+  // ---- 互動 18：整張模糊；手靠近的地方即時變清晰，三段都看過後整張慢慢變清楚 ----
+  tickBlur(ix, R, cq, dt, now) {
+    const cv = this.blurRef.current; if (!cv) return;
+    const bl = this.el('blurImgRef'), sh = this.el('sharpImgRef'); if (!ready(bl) || !ready(sh)) return;
+    const rc = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cw = Math.round(rc.width * dpr), ch = Math.round(rc.height * dpr); if (!cw || !ch) return;
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    const MW = 240, MH = Math.round(MW / I18_ASPECT), GW = 60, GH = 11;
+    if (!ix.mask) {
+      ix.mask = document.createElement('canvas'); ix.mask.width = MW; ix.mask.height = MH;
+      ix.tmp = document.createElement('canvas');
+      ix.txt = new Uint8Array(GW * GH); ix.cov = new Uint8Array(GW * GH);
+      for (let k = 0; k < GW * GH; k++) ix.txt[k] = I18_TXT.charCodeAt(k) === 49 ? 1 : 0;
+    }
+    const m = ix.mask.getContext('2d');
+    // 清晰區域平滑消退（手離開後回到模糊）
+    m.globalCompositeOperation = 'destination-out'; m.fillStyle = `rgba(0,0,0,${(1 - Math.exp(-dt / 0.3)).toFixed(3)})`; m.fillRect(0, 0, MW, MH);
+    m.globalCompositeOperation = 'source-over';
+    if (ix.pt) {
+      const u = (ix.pt.x - rc.left) / rc.width, v = (ix.pt.y - rc.top) / rc.height, rad = 10.5 * cq / rc.width; // 半徑：畫面寬約 10.5%
+      if (u > -rad && u < 1 + rad && v > -1.2 && v < 2.2) {
+        const gx = u * MW, gy = v * MH, rr = rad * MW;
+        const gr = m.createRadialGradient(gx, gy, 0, gx, gy, rr); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        m.fillStyle = gr; m.fillRect(gx - rr, gy - rr, rr * 2, rr * 2);
+        // 記錄探索過的文字格
+        const r2 = rad * 0.6;
+        for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+          const cu = (x + 0.5) / GW, cvv = (y + 0.5) / GH;
+          if (Math.hypot((cu - u), (cvv - v) / I18_ASPECT) < r2) ix.cov[y * GW + x] = 1;
+        }
+        this.engage();
+      }
+    }
+    // 三段是否都探索過
+    const rd = I18_REGIONS.map(([a, b]) => { let t = 0, c = 0; for (let y = 0; y < GH; y++) for (let x = Math.floor(a * GW); x < Math.ceil(b * GW); x++) { const k = y * GW + x; if (ix.txt[k]) { t++; if (ix.cov[k]) c++; } } return t > 0 && c / t >= 0.6; });
+    if (rd.some((x, i) => x !== this.state.regions[i])) this.setState({ regions: rd });
+    const allDone = rd.every(Boolean);
+    if (allDone) ix.reveal = Math.min(1, ix.reveal + dt / 1.8);
+    // 合成：模糊底圖 + 手部周圍的清晰圖
+    const g = cv.getContext('2d'); g.clearRect(0, 0, cw, ch);
+    g.globalAlpha = 1; g.drawImage(bl, 0, 0, cw, ch);
+    const T = ix.tmp; if (T.width !== cw || T.height !== ch) { T.width = cw; T.height = ch; }
+    const tg = T.getContext('2d'); tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, cw, ch);
+    tg.imageSmoothingEnabled = true; tg.drawImage(ix.mask, 0, 0, cw, ch);
+    tg.globalCompositeOperation = 'source-in'; tg.drawImage(sh, 0, 0, cw, ch); tg.globalCompositeOperation = 'source-over';
+    g.drawImage(T, 0, 0);
+    if (ix.reveal > 0) { const e = ix.reveal * ix.reveal * (3 - 2 * ix.reveal); g.globalAlpha = e; g.drawImage(sh, 0, 0, cw, ch); g.globalAlpha = 1; }
+    if (ix.reveal >= 1) this.finish();
+  }
+
+  renderVals() {
+    const s = this.state;
+    const go = (screen, extra, after) => this.goTo(screen, extra, after);
+    const submitName = () => { if (!s.name.trim()) { this.setState({ nameErr: true }); setTimeout(() => this.setState({ nameErr: false }), 800); return; } go('question', { nameErr: false }); };
+    const submitQ = (pre) => {
+      const q = (typeof pre === 'string' ? pre : (s.q || '')).trim();
+      if (!q) { this.setState({ qErr: true }); setTimeout(() => this.setState({ qErr: false }), 800); return; }
+      const r = classify(q);
+      this.runGot(r.got, { q, cat: r.cat });
+    };
+    const pickChip = (i) => { this.setState({ chip: i, q: CHIPS[i] }); clearTimeout(this._cp); this._cp = setTimeout(() => { this.setState({ chip: -1 }); submitQ(CHIPS[i]); }, 450); };
+    const kind = INTERACTIONS[s.got] || 'clock';
+    const gotC = catOf(s.got), userC = catOf(s.cat);
+    const useHand = s.cam === 'on' && s.hands === 'ready';
+    const H = HINTS[kind];
+    const statusText = s.cam === 'on'
+      ? (s.hands === 'ready' ? (s.handOn ? '已偵測到手' : '鏡頭已開啟，請把手舉到鏡頭前') : s.hands === 'failed' ? '手勢模型載入失敗，請用滑鼠操作' : '手勢模型載入中…')
+      : s.cam === 'starting' ? '正在開啟鏡頭…' : s.cam === 'denied' ? '沒有鏡頭權限，請用滑鼠操作' : s.cam === 'none' ? '此瀏覽器無法使用鏡頭，請用滑鼠操作' : '準備中…';
+    const statusDot = s.cam === 'on' && s.hands === 'ready' ? (s.handOn ? '#2E9E5B' : GOLD) : s.cam === 'denied' || s.hands === 'failed' || s.cam === 'none' ? '#B3261E' : '#B3B3B3';
+    const progressText = s.ixDone ? '完成' : kind === 'clock' ? `${s.steps} / 12` : kind === 'bubble' ? `${s.prog} / 7` : `${s.regions.filter(Boolean).length} / 3`;
+    const isDark = s.screen === 'question' || s.screen === 'search';
+    const white = (this.props.ixInk ?? '白') !== '黑';
+    const ink = white ? '#FFFFFF' : '#000000';
+    const passed = new Set(); for (let j = 1; j <= s.steps; j++) passed.add((((s.tStart + j * s.tDir) % 12) + 12) % 12);
+    const tickDots = Array.from({ length: 12 }, (_, i) => { const a = (-90 + i * 30) * Math.PI / 180, on = passed.has(i); return { style: `position:absolute;left:calc(50% + ${(Math.cos(a) * 21.875).toFixed(3)}cqw);top:calc(54% + ${(Math.sin(a) * 21.875).toFixed(3)}cqw);width:${on ? 1.05 : 0.7}cqw;height:${on ? 1.05 : 0.7}cqw;transform:translate(-50%,-50%);border-radius:50%;background:${ink};opacity:${on ? 1 : 0.4};transition:all .3s;pointer-events:none` }; });
+    return {
+      bg: isDark ? '#000000' : '#FFFFFF', homeBg: isDark ? '#000000' : '#FFFFFF', fg: isDark ? '#FFFFFF' : '#000000', mqColor: isDark ? '#5C5C5C' : '#B3B3B3', logoFilter: isDark ? 'invert(1)' : 'none',
+      isIntro: s.screen === 'intro', showHome: ['name', 'question', 'search'].indexOf(s.screen) >= 0,
+      isName: s.screen === 'name', isQuestion: s.screen === 'question', isSearch: s.screen === 'search',
+      isLoad: s.phase === 'load', isGot: s.phase === 'got' || s.phase === 'zoom',
+      gotDotsCls: s.phase === 'zoom' ? 'dotsAway' : '', gotTextCls: s.phase === 'zoom' ? 'zoomGot' : '', gotWhiteCls: s.phase === 'zoom' ? 'whiteIn' : '',
+      isInteract: s.screen === 'interact', isAnalysis: s.screen === 'analysis',
+      skipIntro: () => go('name'),
+      nameRing: NAME_RING, askRing: ASK_RING, beads: BEADS, beadsFull: BEADS_FULL, doneBeads: DONE_BEADS,
+      veilColor: s.veilColor, veilOp: s.veil ? 1 : 0,
+      name: s.name, q: s.q,
+      nameCls: s.nameErr ? 'pillErr' : '', namePillBorder: s.nameErr ? GOLD : '#9A9A9A', qCls: s.qErr ? 'pillErr' : '',
+      onName: (e) => this.setState({ name: e.target.value, nameErr: false }), nameKey: (e) => { if (e.key === 'Enter') submitName(); }, submitName,
+      onQ: (e) => this.setState({ q: e.target.value, qErr: false }), qKey: (e) => { if (e.key === 'Enter') submitQ(); }, submitQ: () => submitQ(),
+      chip0: () => pickChip(0), chip1: () => pickChip(1), chip2: () => pickChip(2), chip3: () => pickChip(3), chip4: () => pickChip(4),
+      chip0Cls: s.chip === 0 ? 'on' : '', chip1Cls: s.chip === 1 ? 'on' : '', chip2Cls: s.chip === 2 ? 'on' : '', chip3Cls: s.chip === 3 ? 'on' : '', chip4Cls: s.chip === 4 ? 'on' : '',
+      // 互動
+      videoRef: this.videoRef, lmRef: this.lmRef, stageRef: this.stageRef, rotorRef: this.rotorRef, ghost1Ref: this.ghost1Ref, ghost2Ref: this.ghost2Ref, ghost3Ref: this.ghost3Ref, ghost4Ref: this.ghost4Ref, arcRef: this.arcRef, bubRef: this.bubRef, blurRef: this.blurRef, cursorRef: this.cursorRef, gooRef: this.gooRef, doneRef: this.doneRef, doneArcRef: this.doneArcRef,
+      blurImgRef: this.blurImgRef, sharpImgRef: this.sharpImgRef, i2r0: this.i2r0, i2r1: this.i2r1, i2r2: this.i2r2, i2r3: this.i2r3, i2r4: this.i2r4, i2r5: this.i2r5, i2r6: this.i2r6,
+      ink, inkRev: white ? '#000000' : '#FFFFFF', inkFilter: white ? 'invert(1)' : 'none', ixBg: '#1A1A1A', tickDots,
+      isClock: kind === 'clock', isBubble: kind === 'bubble', isBlur: kind === 'blur',
+      camO: s.cam === 'on' ? 1 : 0, camVeil: (this.props.camVeil ?? 0.45), ixCursor: useHand ? 'default' : 'crosshair',
+      ixMove: (e) => this.setMouse(e), ixDown: (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.setMouse(e, true); }, ixUp: (e) => this.setMouse(e, false), ixLeave: () => { if (this._ix) this._ix.mouse = null; },
+      hintBig: s.hintBig, hintSmall: !s.hintBig, hintText: s.ixDone ? (useHand ? '把手停在「完整解析」上，前往觀看解析' : '點「完整解析」前往觀看解析') : useHand ? H.hand : H.mouse, hintAnim: H.anim, progressText,
+      statusText, statusDot, ixDone: s.ixDone,
+      toAnalysis: () => this.toAnalysis(),
+      // 解析
+      gotNum: pad(gotC.n), gotGoldBreak: brk(gotC.gold), gotPin: gotC.pin, gotMean: gotC.mean, gotTopic: (s.cat !== s.got ? userC.topic : gotC.topic),
+      replay: () => this.runGot(s.got),
+      goHome: () => { [this._t1, this._t2, this._t3].forEach(clearTimeout); go('name', { q: '', phase: 'load' }); },
+      // 收錄／關於
+      listOpen: s.listOpen, openList: () => this.setState({ listOpen: true, aboutOpen: false }), closeList: () => this.setState({ listOpen: false }),
+      sutras: SUTRAS.map((g, i) => ({ num: pad(i + 1), gold: g, has: !!INTERACTIONS[i + 1], none: !INTERACTIONS[i + 1], play: () => { this.setState({ listOpen: false }); this.runGot(i + 1, { cat: i + 1, q: s.q || '（從收錄進入）', name: s.name || '觀者' }); } })),
+      aboutOpen: s.aboutOpen, openAbout: () => this.setState({ aboutOpen: true }), closeAbout: () => this.setState({ aboutOpen: false })
+    };
+  }
+}
+
+mountDC(Component, {"camVeil": 0.45, "ixInk": "白"}, document.getElementById('app'), document.getElementById('tpl').content);
+</script>
+</body>
+</html>

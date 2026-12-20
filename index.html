@@ -2161,7 +2161,8 @@ class Component extends DCLogic {
     this.primeAudio();
     [this._t1, this._t2, this._t3].forEach(clearTimeout);
     this.goTo('search', Object.assign({ got, phase: 'load' }, extra || {}));
-    this._t1 = setTimeout(() => this.playNow(got), 430 + 2600);
+    const rdy = Promise.race([this.preloadFor(got), new Promise((r) => setTimeout(r, 9000))]); // 互動的圖載好才離開 loading（最多再等 9 秒）
+    this._t1 = setTimeout(() => rdy.then(() => { const s = this.state; if (s.screen === 'search' && s.got === got) this.playNow(got); }), 430 + 2600);
   }
   // 從收錄選取情境互動：不經過 loading，直接進入互動
   playNow(got, extra) {
@@ -3911,6 +3912,29 @@ void main() {
   }
 
   // ---- 互動 18：觸碰並拖拉文字，被拖到的那一段會跟著手扭曲、變模糊；放開後慢慢恢復清楚。三段都試過後完成 ----
+  // ===================== 預先載入（圖片＋手部辨識模型） =====================
+  // 進入網站後就在背景把所有圖片載好；選定情境（送出問題／收錄選卡牌）時，先載那個互動要用的圖
+  preloadAll() {
+    if (!this._pre) {
+      const txt = Array.from(document.scripts).map((x) => x.textContent || '').join('\n') + document.documentElement.innerHTML, set = new Set();
+      (txt.match(/(?:\/_blob\/[0-9a-f]{32}|assets\/[\w.-]+\.(?:png|jpe?g|webp|svg))/g) || []).forEach((u) => set.add(u));
+      this._pre = { q: Array.from(set), done: new Map(), run: 0, keep: [] };
+    }
+    const P = this._pre;
+    const pump = () => { while (P.run < 4 && P.q.length) { const u = P.q.shift(); if (!P.done.has(u)) { P.run++; P.done.set(u, this.preImg(u, () => { P.run--; pump(); })); } } };
+    pump();
+  }
+  preImg(u, end) {
+    const P = this._pre, im = new Image(); P.keep.push(im); im.decoding = 'async';
+    return new Promise((r) => { im.onload = im.onerror = () => { if (end) end(); r(); }; im.src = u; });
+  }
+  preloadFor(n) {
+    this.preloadAll(); const P = this._pre, re = new RegExp('assets/(?:i' + n + 'b?_|qian' + n + '\\.)');
+    const list = P.q.filter((u) => re.test(u)); P.q = P.q.filter((u) => !re.test(u));
+    list.forEach((u) => { if (!P.done.has(u)) P.done.set(u, this.preImg(u)); });
+    const all = Array.from(P.done.entries()).filter(([u]) => re.test(u)).map(([, p]) => p);
+    return Promise.all(all);
+  }
   // ===================== 收錄：扇形卡牌 =====================
   openFan() {
     this._fan = { off: 0, offT: 0, hov: -1, sel: -1, cur: null, px: null, py: null, drag: null, dragT: 0, u: 10, t0: performance.now(), last: performance.now() };
@@ -3922,10 +3946,15 @@ void main() {
     const f = this._fan; if (!f) return;
     if (i >= 0 && performance.now() - f.dragT < 250) return; // 剛拖曳過：不算點擊
     if (i >= 0 && f.sel === i) { // 再點一次：直接進入該情境互動（不經過 loading）
-      const n = CARDS[i].n, s = this.state; this._fan = null; this.setState({ listOpen: false, cardSel: -1 });
-      this.playNow(n, { cat: n, q: s.q || '（從收錄進入）', name: s.name || '觀者' }); return;
+      if (this.state.fanLoad) return;
+      const n = CARDS[i].n; this.setState({ fanLoad: true });
+      Promise.race([this.preloadFor(n), new Promise((r) => setTimeout(r, 8000))]).then(() => { // 等這個互動的圖載好再進入（最多 8 秒）
+        const s = this.state; if (!s.listOpen) { this.setState({ fanLoad: false }); return; }
+        this._fan = null; this.setState({ listOpen: false, cardSel: -1, fanLoad: false });
+        this.playNow(n, { cat: n, q: s.q || '（從收錄進入）', name: s.name || '觀者' });
+      }); return;
     }
-    f.sel = i; if (i >= 0) f.offT = (i - FAN.c) * FAN.step; // 選中的卡牌移到扇形正中間
+    f.sel = i; if (i >= 0) { f.offT = (i - FAN.c) * FAN.step; this.preloadFor(CARDS[i].n); } // 選中的卡牌移到扇形正中間，同時先載入它的互動圖
     this.setState({ cardSel: i });
   }
   fanTick(now) {
@@ -4214,7 +4243,7 @@ void main() {
       isLoad: s.phase === 'load', isGot: s.phase === 'got' || s.phase === 'zoom',
       gotDotsCls: s.phase === 'zoom' ? 'dotsAway' : '', gotTextCls: s.phase === 'zoom' ? 'zoomGot' : '', gotWhiteCls: s.phase === 'zoom' ? 'whiteIn' : '',
       isInteract: s.screen === 'interact', isAnalysis: s.screen === 'analysis',
-      skipIntro: () => go('name'),
+      skipIntro: () => { go('name'); this.preloadAll(); clearTimeout(this._hlT); this._hlT = setTimeout(() => loadHands().catch(() => {}), 1200); },
       nameDragRef: this.nameDragRef, askDragRef: this.askDragRef,
       nameRing: this.ringView('name', NAME_RING), askRing: this.ringView('ask', ASK_RING), beads: BEADS, beadsFull: BEADS_FULL, doneBeads: DONE_BEADS,
       veilColor: s.veilColor, veilOp: s.veil ? 1 : 0,
@@ -4253,7 +4282,7 @@ void main() {
       fanRef: this.fanRef,
       cards: CARDS.map((c, i) => ({ src: c.src, label: `No.${pad(c.n)} ${SUTRAS[c.n - 1]}`, pick: () => this.fanPick(i), enter: () => { if (this._fan) this._fan.hov = i; }, leave: () => { if (this._fan && this._fan.hov === i) this._fan.hov = -1; } })),
       fanVeilO: (s.cardSel ?? -1) >= 0 ? 1 : 0, fanVeilPE: (s.cardSel ?? -1) >= 0 ? 'auto' : 'none', fanClear: () => this.fanPick(-1),
-      fanHint: (s.cardSel ?? -1) >= 0 ? `再點一次卡牌，進入「${SUTRAS[CARDS[s.cardSel].n - 1].replace(/。$/, '')}」` : '點選一張卡牌，再點一次進入體驗',
+      fanHint: s.fanLoad ? '載入中⋯' : (s.cardSel ?? -1) >= 0 ? `再點一次卡牌，進入「${SUTRAS[CARDS[s.cardSel].n - 1].replace(/。$/, '')}」` : '點選一張卡牌，再點一次進入體驗',
       fanWheel: (e) => { const f = this._fan; if (f) f.offT = Math.max(-FAN.c * FAN.step, Math.min((CARDS.length - 1 - FAN.c) * FAN.step, f.offT + (e.deltaY + e.deltaX) * 0.04)); },
       fanDown: (e) => { const f = this._fan; if (f && !(e.target.closest && e.target.closest('button[aria-label="關閉"]'))) f.drag = { x: e.clientX, off: f.offT, moved: false }; },
       fanMove: (e) => { const f = this._fan; if (!f) return; f.px = e.clientX; f.py = e.clientY; if (f.drag) { const dx = e.clientX - f.drag.x; if (Math.abs(dx) > 6) f.drag.moved = true; if (f.drag.moved && f.sel < 0) f.offT = Math.max(-FAN.c * FAN.step, Math.min((CARDS.length - 1 - FAN.c) * FAN.step, f.drag.off - dx / f.u * 0.8)); } },

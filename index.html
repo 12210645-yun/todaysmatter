@@ -653,7 +653,7 @@ button,input{font-family:inherit}
       </sc-if>
     </div>
   </div>
-  <canvas ref="{{planeRef}}" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 7"></canvas>
+  <canvas ref="{{planeRef}}" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 7; visibility: {{planeVis}}"></canvas>
   <sc-if value="{{dustDot}}" hint-placeholder-val="{{ false }}">
     <div class="dustDot" aria-hidden="true" style="{{dotPos}}"></div>
   </sc-if>
@@ -1890,8 +1890,10 @@ class Component extends DCLogic {
   qianDust(rect, img, name, cb) {
     const cv = this.planeRef && this.planeRef.current; if (!cv) { cb.onGlide(); setTimeout(cb.onDot, 600); return; }
     const dpr = Math.min(2, window.devicePixelRatio || 1), vw = window.innerWidth, vh = window.innerHeight;
-    cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+    cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); cv.style.visibility = 'visible';
     const g = cv.getContext('2d');
+    // 結束（或中途被打斷）時：清空並收起這張畫布（iPhone 有時只 clearRect 不會更新畫面，會留下最後一格的殘影）
+    const wipe = () => { try { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); } catch (er) {} cv.width = 1; cv.height = 1; cv.style.visibility = 'hidden'; };
     // 1) 把籤（含名字）畫到一張小畫布上取樣
     const W = Math.max(1, Math.round(rect.w)), H = Math.max(1, Math.round(rect.h)), oc = document.createElement('canvas'); oc.width = W; oc.height = H;
     const x = oc.getContext('2d'), PW = 100, PH = 257, k0 = W / PW;
@@ -1917,7 +1919,7 @@ class Component extends DCLogic {
     let glided = false, dotted = false;
     const buckets = Array.from({ length: 8 }, () => []);
     const frame = (now) => {
-      if (!this.planeRef || this.planeRef.current !== cv) return;
+      if (!this.planeRef || this.planeRef.current !== cv || (this.state.screen !== 'analysis' && this.state.screen !== 'jing')) { wipe(); return; }
       const e = now - t0; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, vw, vh);
       const kB = Math.max(0, Math.min(1, (e - t1) / T.burst)), kG = Math.max(0, Math.min(1, (e - t2) / T.gather)), kD = Math.max(0, Math.min(1, (e - t3) / T.dot));
       if (!glided && e >= t2 - 250) { glided = true; cb.onGlide(); }
@@ -1947,7 +1949,7 @@ class Component extends DCLogic {
         gl2.addColorStop(0, `rgba(255,255,255,${al})`); gl2.addColorStop(0.25, `rgba(255,255,255,${0.9 * al})`); gl2.addColorStop(1, 'rgba(255,255,255,0)');
         g.fillStyle = gl2; g.beginPath(); g.arc(C[0], C[1], r * 4, 0, Math.PI * 2); g.fill();
       }
-      if (e >= t4 && !dotted) { dotted = true; g.clearRect(0, 0, vw, vh); cb.onDot(); return; }
+      if (e >= t4 && !dotted) { dotted = true; wipe(); cb.onDot(); return; }
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
@@ -4332,7 +4334,7 @@ void main() {
       qianSrc: qImg || QIAN_BLANK, qianAlt: `給 ${qName}：${qc.gold}`, qianName: qName, qianNameSz: Math.min(9.2, 62 / (qName.length + 2.4)).toFixed(2),
       qianFallback: !qImg, qianPinL: qPin[0], qianPinR: qPin[1], qianGold: qLines, qianGoldSz: qianGoldSize(qLines).toFixed(2), qianMean: qc.mean,
       qianPageCls: (s.dust ? 'qDusting ' : '') + (s.qianOut ? 'qOut' : ''), qianBg: s.dust >= 3 ? '#000000' : '#999999', qianMenuAria: s.qianMenu ? 'true' : 'false',
-      qianCardCls: s.dust >= 2 ? 'qFold' : '', qianAct: () => this.qianActivity(),
+      qianCardCls: s.dust >= 2 ? 'qFold' : '', planeVis: s.dust ? 'visible' : 'hidden', qianAct: () => this.qianActivity(),
       takeToggle: () => this.takeToggle(), qianMenu: !!s.qianMenu, qianDownload: () => this.qianDownload(), qianPrint: () => this.qianPrint(), dlCls: s.dlAnim ? 'dlGo' : '',
       dissolve: () => this.dissolve(), dustBtnCls: s.printing ? 'hard' : '', printing: !!s.printing, dustDot: false, dotPos: s.dotPos,
       jingDown: (e) => this.jingDown(e), jingCursor: s.jingUI ? 'pointer' : 'default', jingUICls: s.jingUI ? 'jIn' : 'jOut', bubDisp: s.selText ? 'block' : 'none', selText: s.selText, jTapCls: s.jDemo ? 'jTap' : '', backHome: () => this.backHome(),

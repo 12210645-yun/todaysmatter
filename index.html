@@ -189,13 +189,13 @@ button,input{font-family:inherit}
   .hmT1{font-size:5vw!important}.hmT2{font-size:2.7vw!important;max-width:80vw!important}
   .hmGotD{width:14vw!important;height:14vw!important}.hmGotT{font-size:12vw!important}
   /* 互動公版：16:9 互動畫面放在中間（寬度撐滿），標題、logo、說明句、完整解析改貼齊手機畫面 */
-  .ixStage{left:0!important;top:calc(50vh - 28.125vw)!important;transform:none!important;width:100vw!important}
+  .ixStage{left:var(--ixL,0px)!important;top:var(--ixT,calc(50vh - 28.125vw))!important;transform:none!important;width:var(--ixW,100vw)!important}
   .ixName{position:fixed!important;left:6.5vw!important;top:5.5vh!important;max-width:70vw!important}
   .ixN1{font-size:7.4vw!important}.ixN2{font-size:2.6vw!important;margin-top:1vw!important}
   .ixLogo{position:fixed!important;right:5.8vw!important;top:5vh!important;width:7.7vw!important}
   .ixCap{position:fixed!important;left:7.7vw!important;top:92.7vh!important;transform:translateY(-50%) scaleX(.81)!important;transform-origin:0 50%;font-size:3.3vw!important}
   .ixDoneB{position:fixed!important;right:5vw!important;bottom:2.9vh!important;width:15vw!important;height:15vw!important}
-  .ixGest{position:fixed!important;left:42vw!important;top:71vh!important;width:16vw!important;height:20vw!important}
+  .ixGest{position:fixed!important;left:44vw!important;top:80.5vh!important;width:12vw!important;height:15vw!important}
   .ixZoom{position:fixed!important;inset:0!important}
   /* 微塵宇宙 */
   .jgStage{width:100vw!important;height:100vh!important;aspect-ratio:auto!important}
@@ -1090,6 +1090,7 @@ const I7 = { camSky: 0.6, lift: -65, scale: 0.95, open: 1.75, close: 1.2, speed:
 const CARDS = [{ n: 2, src: 'assets/card25.jpg', bg: 'assets/card_bg25.jpg', ob: 'assets/card_obj25.png', box: [0.1149, 0.2751, 0.9459, 0.8878] }, { n: 11, src: 'assets/card26.jpg', bg: 'assets/card_bg26.jpg', ob: 'assets/card_obj26.png', box: [0.0, 0.0815, 0.9983, 0.9587] }, { n: 16, src: 'assets/card27.jpg', bg: 'assets/card_bg27.jpg', ob: 'assets/card_obj27.png', box: [0.1438, 0.7407, 0.5059, 0.9598] }, { n: 20, src: 'assets/card28.jpg', bg: 'assets/card_bg28.jpg', ob: 'assets/card_obj28.png', box: [0.2247, 0.0878, 0.8801, 0.9354] }, { n: 1, src: 'assets/card29.jpg', bg: 'assets/card_bg29.jpg', ob: 'assets/card_obj29.png', box: [0.2872, 0.0646, 0.9611, 0.5185] },
   { n: 17, src: 'assets/card30.jpg', bg: 'assets/card_bg30b.jpg', ob: 'assets/card_obj30r.png', rad: [[0.3767, 0.0719, 0.0997, 0.0645], [0.5777, 0.2188, 0.1453, 0.1216], [0.8547, 0.3436, 0.1064, 0.1268], [0.0338, 0.6057, 0.1047, 0.0402], [0.6774, 0.7442, 0.1976, 0.0634], [0.2449, 0.8805, 0.0895, 0.0655]], box: [0.0439, 0.0782, 0.9493, 0.9387] }, { n: 4, src: 'assets/card31.jpg', bg: 'assets/card_bg31.jpg', ob: 'assets/card_obj31.png', box: [0.1486, 0.2199, 0.9206, 0.7008] }, { n: 18, src: 'assets/card32.jpg', bg: 'assets/card_bg32.jpg', ob: 'assets/card_obj32.png', box: [0.2166, 0.1945, 0.824, 0.6987] }, { n: 13, src: 'assets/card33.jpg', bg: 'assets/card_bg33.jpg', ob: 'assets/card_obj33.png', box: [0.1892, 0.2548, 0.9037, 0.7431] }, { n: 7, src: 'assets/card34.jpg', bg: 'assets/card_bg34.jpg', ob: 'assets/card_obj34w.png', obr: [0.25, 0.0772, 1.0355, 0.888], box: [0.25, 0.0772, 0.9983, 0.9641] }];
 // 手機直式：卡牌寬 w（vw）、扇形半徑 R（vw）、中間卡牌中心高度 cy（畫面高的比例）、放大時寬 fw（vw）／高 fh（畫面高的比例）、中心 fy
+const FANHAND = { swipe: 650, gain: 1.6, out: 0.5 };
 const FANM = { w: 53, R: 138, cy: 0.5, fw: 78, fh: 0.66, fy: 0.47 };
 const FAN = { step: 9.5, c: 4.4, R: 105, py: -63, w: 25, ratio: 946 / 592, hover: 2.2, hoverGap: 4.5, spread: 5, focus: { y: 27.4, h: 47 }, wave: 0.01, tilt: 10 };
 // 互動 7 花莖的每一個字（從設計稿 01 切出，並在設計稿 02 找到同一個字的位置）：a＝01 的位置 [x,y,w,h]、t＝02 的位置（null＝這個字在 02 被併進花頭，跟著花頭走並淡出）、
@@ -1146,7 +1147,10 @@ const SAND = {
 // 閒置秒數：qian＝籤頁沒按「化為微塵」就淡出回首頁；jing＝「經」頁自動回到主頁
 const IDLE = { qian: 90, jing: 60 };
 // 手機直式（寬高比小於 4:5）：sandW＝畫面寬對應的設計稿寬度（越小金字越大）、cx/cyD＝對準畫面中心的設計稿座標、cy＝放在畫面高度的比例
-const MOB = { sandW: 4300, cx: 4050, cyD: 2250, cy: 0.49 };
+// 手機直式的互動畫面：每個互動「本體」在 16:9 畫面中的範圍 [左, 右, 上, 下]（%），會放大到剛好塞進 IXM_R（畫面比例：名字下方到手勢圖示上方）
+const IXM = { 1: [30, 70, 15, 88], 2: [15, 90, 30, 82], 4: [28, 72, 12, 96], 7: [20, 80, 10, 78], 13: [25, 75, 15, 80], 16: [25, 75, 18, 88], 17: [5, 90, 15, 90], 18: [5, 95, 35, 80], 20: [22, 78, 18, 95] };
+const IXM_R = { x0: 0.03, x1: 0.97, y0: 0.14, y1: 0.79 };
+const MOB = { selAt: [0.49, 0.52],  sandW: 4300, cx: 4050, cyD: 2250, cy: 0.49 };
 const isMob = () => window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
 // 互動11 手機版編排（依 手機響應式/若見諸相非相.jpg）：座標以畫面寬為 1；若見換成直式排列的圖
 const I11M_IMG = 'assets/i11m_rj.png';
@@ -1699,7 +1703,7 @@ class Component extends DCLogic {
       const el = this.jingBub && this.jingBub.current;
       let hx = sd.sel.sx, hy = sd.sel.sy;
       if (!sd.sel.grain) { const hit = sd.scr.find((v) => v.q.id === sd.sel.id); if (hit) { hx = hit.x; hy = hit.y; } }
-      if (el && hx !== undefined) el.style.transform = `translate(${(hx - b.ox).toFixed(1)}px,${(hy - b.oy).toFixed(1)}px)`;
+      if (el && hx !== undefined) { const pr = el.parentElement ? el.parentElement.getBoundingClientRect() : { left: b.ox, top: b.oy }; el.style.transform = `translate(${(hx - pr.left).toFixed(1)}px,${(hy - pr.top).toFixed(1)}px)`; } // 對準點到的那一粒（以泡泡外框的實際位置換算，手機版也對得上）
     }
     if (sd.gl) {
       const gl = sd.gl; gl.viewport(0, 0, W, H);
@@ -1781,6 +1785,7 @@ class Component extends DCLogic {
   }
   // 首頁就開鏡頭（只問一次，之後整段瀏覽沿用）並開始手部偵測
   homeHand() {
+    if (isMob()) return; // 手機：只有互動畫面用手部偵測，其他頁面用觸控
     if (this._nav || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
     const live = this._camStream && this._camStream.getVideoTracks().some((t) => t.readyState === 'live');
     const go = (st) => { this._camStream = st; const sc = this.state.screen; if ((sc === 'name' || sc === 'question') && !this._nav) this.navStart(st); };
@@ -2066,15 +2071,18 @@ class Component extends DCLogic {
   // 「經」頁：每一粒沙都是一個問題。點一粒沙，匿名顯示那個問題
   jingSelect(pick, dur) {
     const sd = this._sd; if (!sd) return; sd.sel = pick;
-    const z = SAND.zoom, s0 = z.s, B = STAR_BOX, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-    this.sandCamTo({ s: s0, tx: cl(z.at[0] - s0 * pick.x, 8000 - (B.x0 + B.w * B.cell) * s0, -B.x0 * s0), ty: cl(z.at[1] - s0 * pick.y, 4500 - (B.y0 + B.h * B.cell) * s0, -B.y0 * s0) }, dur);
+    const z = SAND.zoom, s0 = z.s, B = STAR_BOX, cl = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v));
+    // 畫面看得到的設計稿範圍；手機直式：點到的微塵放到畫面中間（MOB.selAt），不是電腦版的位置
+    const bb = this.sandBox(), vx0 = -bb.ox / bb.k, vx1 = (bb.vw - bb.ox) / bb.k, vy0 = -bb.oy / bb.k, vy1 = (bb.vh - bb.oy) / bb.k;
+    const at = isMob() ? [(bb.vw * MOB.selAt[0] - bb.ox) / bb.k, (bb.vh * MOB.selAt[1] - bb.oy) / bb.k] : z.at;
+    this.sandCamTo({ s: s0, tx: cl(at[0] - s0 * pick.x, vx1 - (B.x0 + B.w * B.cell) * s0, vx0 - B.x0 * s0), ty: cl(at[1] - s0 * pick.y, vy1 - (B.y0 + B.h * B.cell) * s0, vy0 - B.y0 * s0) }, dur);
     this.setState({ selText: pick.text, selKey: (this.state.selKey || 0) + 1 });
   }
   // 進入微塵宇宙後的示範：自動點 JDEMO.n 顆微塵、顯示它的問題（比手動點快一些），之後交給觀者
   jingDemo() {
     const sd = this._sd; if (!sd || this.state.screen !== 'jing' || !this.state.jingUI) return;
     this.jingDemoStop();
-    const r = Math.random, picks = [], inView = (x, y) => x > 1500 && x < 6500 && y > 900 && y < 3500;
+    const r = Math.random, picks = [], nw = performance.now(), inView = (x, y) => { if (!isMob()) return x > 1500 && x < 6500 && y > 900 && y < 3500; const [px, py] = this.sandToScreen(x, y, nw); return px > innerWidth * 0.15 && px < innerWidth * 0.85 && py > innerHeight * 0.25 && py < innerHeight * 0.75; };
     const pool = sd.dots.filter((q) => q.id !== sd.newId && inView(q.sx, q.sy));
     for (let i = 0; i < JDEMO.n && pool.length; i++) { const q = pool.splice(Math.floor(r() * pool.length), 1)[0]; picks.push({ id: q.id, x: q.sx, y: q.sy, text: q.text }); }
     // 問題不夠時：用一般沙粒（和觀者自己點到沙粒時的對應方式相同）
@@ -2099,7 +2107,8 @@ class Component extends DCLogic {
     const tg = e.target; if (tg && tg.closest && tg.closest('button')) return;
     if (this._dm) { this.jingDemoStop(); if (sd.sel) { sd.sel = null; this.sandCamTo(SAND.jing, 1.0); this.setState({ selText: '' }); } } // 示範中觀者自己點：示範中止，改由觀者操作
     const mx = e.clientX, my = e.clientY, now = performance.now();
-    { const bb = this.sandBox(), ex = (mx - (bb.ox + 4000 * bb.k)) / (1150 * bb.k), ey = (my - (bb.oy + 3920 * bb.k)) / (520 * bb.k); if (ex * ex + ey * ey < 1) return; }
+    if (isMob()) { const cp = document.querySelector('.jgCap'), r = cp && cp.getBoundingClientRect(); if (r && r.width && mx > r.left - 10 && mx < r.right + 10 && my > r.top - 14 && my < r.bottom + 14) return; } // 手機：點在說明文字上不算
+    else { const bb = this.sandBox(), ex = (mx - (bb.ox + 4000 * bb.k)) / (1150 * bb.k), ey = (my - (bb.oy + 3920 * bb.k)) / (520 * bb.k); if (ex * ex + ey * ey < 1) return; }
     let pick = null, bd = 16;
     (sd.scr || []).forEach((v) => { const d = Math.hypot(v.x - mx, v.y - my); if (d < bd) { const sp = this.sandV('spread', now); bd = d; pick = { id: v.q.id, x: v.q.x + (v.q.sx - v.q.x) * sp, y: v.q.y + (v.q.sy - v.q.y) * sp, text: v.q.text }; } });
     if (!pick && sd.data && sd.dots.length) {
@@ -2235,13 +2244,13 @@ class Component extends DCLogic {
     clearInterval(this._gI); clearTimeout(this._gT);
     clearTimeout(this._tut);
     cancelAnimationFrame(this._raf); this._raf = 0; clearTimeout(this._hb);
-    if (keepCam && this._stream && this.state.cam === 'on') { this.navStart(this._stream); this._stream = null; } // 鏡頭留著給解籤頁／微塵宇宙用手操作
+    if (keepCam && this._stream && this.state.cam === 'on' && !isMob()) { this.navStart(this._stream); this._stream = null; } // 鏡頭留著給解籤頁／微塵宇宙用手操作
     this._stream = null; // 鏡頭不關（留給下一個互動、解籤頁用），只是這個互動不再使用
     this._ix = null;
   }
   // ===================== 互動之後：用手操作（解籤頁、微塵宇宙） =====================
   navStart(stream) {
-    this.navStop(); const v = this.navVideoRef && this.navVideoRef.current; if (!v) return;
+    this.navStop(); if (isMob()) return; // 手機：互動以外的頁面不做手部偵測 const v = this.navVideoRef && this.navVideoRef.current; if (!v) return;
     this._nav = { stream, last: performance.now(), pt: null, handT: 0, vt: -1, tgt: null, t0: 0, anchor: null, cool: 0 };
     v.muted = true; v.srcObject = stream; try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
     if (!HL) loadHands().catch(() => {});
@@ -2296,6 +2305,7 @@ class Component extends DCLogic {
       if (live && sc === 'name') {
         const { x, y } = N.pt; dot.style.opacity = '1'; dot.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
         // 「關於」「收錄」（以及打開後頁面上的按鈕）：食指停在上面約一秒＝點選；其他地方＝撥動金沙
+        if (this.state.listOpen && this._fan) { this.sandHand(null); this.fanHand(N, x, y, now, dt, dot, ring); return; } // 收錄：手掌／快速左右滑＝轉動卡牌，食指停留＝選取；選取後手移到卡牌外＝取消
         const el = document.elementFromPoint(x, y), b0 = el && el.closest && el.closest('button'), ov = this.state.listOpen || this.state.aboutOpen;
         const btn = b0 && (ov || HOME_NAV.includes(b0.getAttribute('aria-label'))) ? b0 : null;
         if (btn && now >= (N.cool || 0)) {
@@ -2337,6 +2347,41 @@ class Component extends DCLogic {
       else if (canDust) { this.jingDown({ clientX: x, clientY: y, target: el }); N.moved = false; N.last0 = { x, y }; }
     }
   }
+  // 收錄卡牌的手部操作（FANHAND 可調）：swipe＝食指左右移動多快（px／秒）才算滑動；gain＝滑動轉動的倍率；out＝選取後手離開卡牌多久（秒）就取消
+  fanHand(N, x, y, now, dt, dot, ring) {
+    const f = this._fan, box = this.fanRef && this.fanRef.current, F = FANHAND; if (!f || !box) return;
+    dot.style.opacity = '1';
+    const lim = (v) => Math.max(-FAN.c * FAN.step, Math.min((CARDS.length - 1 - FAN.c) * FAN.step, v));
+    // 左右滑動：張開手掌整隻手移動，或食指快速左右揮動
+    // 只在鏡頭有新的一格手部資料時計算移動（鏡頭約 30 格／秒，畫面 60 格／秒）
+    let dx = 0; const hT = N.handT || now;
+    if (hT !== N.fhT) {
+      const sdt = N.fhT ? (hT - N.fhT) / 1000 : 0; N.fhT = hT;
+      if (sdt > 0.25) N.fpx = null; // 手剛出現（或中斷後回來）：不算移動
+      const hx = N.palm && N.pc ? N.pc.x : x, dx0 = N.fpx == null ? 0 : hx - N.fpx; dx = Math.abs(dx0) > 260 ? 0 : dx0; N.fpx = hx;
+      N.fvx = (N.fvx || 0) * 0.5 + (dx / Math.max(sdt, 1 / 60)) * 0.5;
+    }
+    const sw = N.palm || Math.abs(N.fvx) > F.swipe;
+    if (sw) N.fswT = now;
+    const swiping = now - (N.fswT || 0) < 350;
+    if (sw && f.sel < 0) f.offT = lim(f.offT - dx / f.u * 0.8 * F.gain);
+    dot.style.transform = `translate(${(N.palm && N.pc ? N.pc.x : x).toFixed(1)}px,${(N.palm && N.pc ? N.pc.y : y).toFixed(1)}px)${N.palm ? ' scale(1.6)' : ''}`;
+    f.px = x; f.py = y;
+    const el = document.elementFromPoint(x, y), btn = el && el.closest && el.closest('button'), btns = Array.from(box.children).filter((b) => b.tagName === 'BUTTON');
+    const ci = btn ? btns.indexOf(btn) : -1;
+    if (f.sel < 0) f.hov = swiping ? -1 : ci;
+    // 選取後：手移到卡牌外一下就取消選取（指著關閉鈕不算）
+    if (f.sel >= 0) {
+      const onSel = ci === f.sel, onClose = btn && btn.getAttribute('aria-label') === '關閉';
+      N.fout = onSel || onClose ? 0 : (N.fout || 0) + dt;
+      if (N.fout > F.out) { N.fout = 0; this.fanPick(-1); N.tgt = null; N.cool = now + 400; }
+    } else N.fout = 0;
+    // 停留＝點選（卡牌：第一次選取、第二次進入；或關閉鈕）
+    if (swiping || now < (N.cool || 0) || !btn) { N.tgt = null; if (ring) ring.style.strokeDashoffset = '94.25'; return; }
+    if (btn !== N.tgt) { N.tgt = btn; N.t0 = now; }
+    const k = Math.min(1, (now - N.t0) / 1000 / HANDNAV.dwell); if (ring) ring.style.strokeDashoffset = (94.25 * (1 - k)).toFixed(2);
+    if (k >= 1) { N.cool = now + HANDNAV.cool * 1000; N.tgt = null; btn.click(); }
+  }
   async startCam() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.setState({ cam: 'none' }); return; }
     // 鏡頭只開一次：第一次進互動時向瀏覽器要權限，之後整段瀏覽都沿用同一個鏡頭畫面，不再重複詢問
@@ -2359,9 +2404,23 @@ class Component extends DCLogic {
     if (down !== undefined) m.down = down; if (down === true) this._ix.clicked = true; this._ix.mouse = m;
   }
 
+  // 手機直式：依互動本體的範圍放大整個互動畫面
+  fitStage() {
+    const box = isMob() && this.state.screen === 'interact' ? IXM[this.state.got] : null, rs = document.documentElement.style;
+    let key = 'off';
+    if (box) {
+      const vw = innerWidth, vh = innerHeight, R = IXM_R, rw = (R.x1 - R.x0) * vw, rh = (R.y1 - R.y0) * vh;
+      const S = Math.min(rw / ((box[1] - box[0]) / 100), rh / ((box[3] - box[2]) / 100 * 0.5625));
+      const L = (R.x0 + R.x1) / 2 * vw - S * (box[0] + box[1]) / 200, T = (R.y0 + R.y1) / 2 * vh - S * 0.5625 * (box[2] + box[3]) / 200;
+      key = S.toFixed(1) + ',' + L.toFixed(1) + ',' + T.toFixed(1);
+      if (key !== this._fitK) { rs.setProperty('--ixW', S.toFixed(1) + 'px'); rs.setProperty('--ixL', L.toFixed(1) + 'px'); rs.setProperty('--ixT', T.toFixed(1) + 'px'); }
+    } else if (this._fitK !== 'off') { rs.removeProperty('--ixW'); rs.removeProperty('--ixL'); rs.removeProperty('--ixT'); }
+    this._fitK = key;
+  }
   _tick(now) {
     const ix = this._ix; if (!ix) return;
     this._raf = requestAnimationFrame(this._tick);
+    this.fitStage();
     if (this.state.gestOn) this.ensureGest();
     const dt = Math.min(0.05, (now - ix.last) / 1000); ix.last = now;
     const v = this.videoRef.current, W = window.innerWidth, H = window.innerHeight;
@@ -4243,7 +4302,7 @@ void main() {
       isLoad: s.phase === 'load', isGot: s.phase === 'got' || s.phase === 'zoom',
       gotDotsCls: s.phase === 'zoom' ? 'dotsAway' : '', gotTextCls: s.phase === 'zoom' ? 'zoomGot' : '', gotWhiteCls: s.phase === 'zoom' ? 'whiteIn' : '',
       isInteract: s.screen === 'interact', isAnalysis: s.screen === 'analysis',
-      skipIntro: () => { go('name'); this.preloadAll(); clearTimeout(this._hlT); this._hlT = setTimeout(() => loadHands().catch(() => {}), 1200); },
+      skipIntro: () => { go('name'); this.preloadAll(); clearTimeout(this._hlT); this._hlT = setTimeout(() => loadHands().catch(() => {}), isMob() ? 4000 : 1200); },
       nameDragRef: this.nameDragRef, askDragRef: this.askDragRef,
       nameRing: this.ringView('name', NAME_RING), askRing: this.ringView('ask', ASK_RING), beads: BEADS, beadsFull: BEADS_FULL, doneBeads: DONE_BEADS,
       veilColor: s.veilColor, veilOp: s.veil ? 1 : 0,

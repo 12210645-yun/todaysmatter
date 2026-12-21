@@ -1193,6 +1193,10 @@ const IXM_R = { x0: 0.03, x1: 0.97, y0: 0.14, y1: 0.775 };
 const MOB = { selAt: [0.49, 0.52],  sandW: 4300, cx: 4050, cyD: 2250, cy: 0.49 };
 const isMob = () => window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
 // 互動11 手機版編排（依 手機響應式/若見諸相非相.jpg）：座標以畫面寬為 1；若見換成直式排列的圖
+// 手機用的較小圖層（0＝手機版「若見」；1–4＝諸相、非相縮小到 800px 寬）
+const I11M_SRC = { 0: 'assets/i11m_rj.png', 1: 'assets/i11bm_2.png', 2: 'assets/i11bm_3.png', 3: 'assets/i11bm_4.png', 4: 'assets/i11bm_5.png' };
+// 圖層放大到超過畫面寬 I11_BIG[0] 倍開始淡出、超過 I11_BIG[1] 倍就先不畫（已經快穿過去了，省效能）
+const I11_BIG = [2.6, 4.2];
 const I11_RET = 3.5; // 若見：看到「即見如來」後停留幾秒就自動縮回全景
 const I11M_IMG = 'assets/i11m_rj.png';
 const I11M = (() => { const f = 0.375 / 0.3023, g = 0.28 / 0.2035; return [
@@ -2470,7 +2474,7 @@ class Component extends DCLogic {
     const v = this.videoRef.current, W = window.innerWidth, H = window.innerHeight;
     // 1) 手部辨識
     let lmPts = null;
-    if (HL && v && v.readyState >= 2 && v.videoWidth && v.currentTime !== ix.vt && !(LOWQ && now - (ix.detT || 0) < 66)) {
+    if (HL && v && v.readyState >= 2 && v.videoWidth && v.currentTime !== ix.vt && !(LOWQ && now - (ix.detT || 0) < (ix.kind === 'zoom' ? 90 : 66))) {
       ix.vt = v.currentTime; ix.detT = now;
       try {
         const r = HL.detectForVideo(v, now);
@@ -3949,7 +3953,7 @@ void main() {
     // 手機直式：用整個畫面（直式）來排版，文字位置改用 I11M（運作邏輯相同）
     const mob = isMob(); if (mob) R = box.getBoundingClientRect();
     const W = R.width, cam = ix.cam, P = I11_P, C0 = R.height / W / 2, LAY = mob ? I11M : I11, SEE = mob ? { x: I11M_SEE.x, y: I11M_SEE.y - C0, z: I11M_SEE.z } : I11_SEE;
-    { const k0 = box.children; for (let n = 0; n < k0.length; n++) { const el = k0[n]; if (el.dataset.l === '0') { if (!el.dataset.src0) el.dataset.src0 = el.getAttribute('src'); const want = mob ? I11M_IMG : el.dataset.src0; if (el.getAttribute('src') !== want) el.setAttribute('src', want); } } }
+    { const k0 = box.children; for (let n = 0; n < k0.length; n++) { const el = k0[n]; const mw = I11M_SRC[el.dataset.l]; if (mw) { if (!el.dataset.src0) el.dataset.src0 = el.getAttribute('src'); const want = mob ? mw : el.dataset.src0; if (el.getAttribute('src') !== want) el.setAttribute('src', want); } } } // 手機：換成手機版／較小的圖（省記憶體）
     // 手掌資訊：大小（越靠近鏡頭越大）、水平位置（已處理鏡像，往右移手 = 畫面右邊）、是否張開
     let hand = null;
     if (ix.fromHand && ix.lm) {
@@ -4023,12 +4027,15 @@ void main() {
     const kids = box.children;
     for (let n = 0; n < kids.length; n++) {
       const el = kids[n], L = LAY[+el.dataset.l], rel = P + L.d - cam.z;
-      if (rel < 0.04) { if (el.style.opacity !== '0') el.style.opacity = '0'; continue; }
+      if (rel < 0.04) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
       const k0 = (P + L.d) / P, s = P / rel;
       const wx = 0.5 + (L.x - 0.5) * k0, wy = C0 + (L.y - C0) * k0;
       const sx = 0.5 + (wx - 0.5 - cam.x) * s, sy = C0 + (wy - C0 - cam.y) * s;
-      const op = Math.max(0, Math.min(1, (rel - 0.04) / 0.1));
-      el.style.width = (L.w * k0 * s * W).toFixed(1) + 'px';
+      const ww = L.w * k0 * s, big = Math.max(0, Math.min(1, (I11_BIG[1] - ww) / (I11_BIG[1] - I11_BIG[0])));
+      const op = Math.max(0, Math.min(1, (rel - 0.04) / 0.1)) * big;
+      if (op <= 0.001) { if (el.style.display !== 'none') el.style.display = 'none'; continue; } // 太大或已穿過：不畫
+      if (el.style.display === 'none') el.style.display = '';
+      el.style.width = (ww * W).toFixed(1) + 'px';
       el.style.transform = `translate(${(sx * W).toFixed(1)}px,${(sy * W).toFixed(1)}px)`;
       el.style.opacity = op.toFixed(3);
     }

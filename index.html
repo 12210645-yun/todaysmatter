@@ -1130,7 +1130,7 @@ const I7 = { camSky: 0.6, lift: -65, scale: 0.95, open: 1.75, close: 1.2, speed:
 const CARDS = [{ n: 2, src: 'assets/card25.jpg', bg: 'assets/card_bg25.jpg', ob: 'assets/card_obj25.png', box: [0.1149, 0.2751, 0.9459, 0.8878] }, { n: 11, src: 'assets/card26.jpg', bg: 'assets/card_bg26.jpg', ob: 'assets/card_obj26.png', box: [0.0, 0.0815, 0.9983, 0.9587] }, { n: 16, src: 'assets/card27.jpg', bg: 'assets/card_bg27.jpg', ob: 'assets/card_obj27.png', box: [0.1438, 0.7407, 0.5059, 0.9598] }, { n: 20, src: 'assets/card28.jpg', bg: 'assets/card_bg28.jpg', ob: 'assets/card_obj28.png', box: [0.2247, 0.0878, 0.8801, 0.9354] }, { n: 1, src: 'assets/card29.jpg', bg: 'assets/card_bg29.jpg', ob: 'assets/card_obj29.png', box: [0.2872, 0.0646, 0.9611, 0.5185] },
   { n: 17, src: 'assets/card30.jpg', bg: 'assets/card_bg30b.jpg', ob: 'assets/card_obj30r.png', rad: [[0.3767, 0.0719, 0.0997, 0.0645], [0.5777, 0.2188, 0.1453, 0.1216], [0.8547, 0.3436, 0.1064, 0.1268], [0.0338, 0.6057, 0.1047, 0.0402], [0.6774, 0.7442, 0.1976, 0.0634], [0.2449, 0.8805, 0.0895, 0.0655]], box: [0.0439, 0.0782, 0.9493, 0.9387] }, { n: 4, src: 'assets/card31.jpg', bg: 'assets/card_bg31.jpg', ob: 'assets/card_obj31.png', box: [0.1486, 0.2199, 0.9206, 0.7008] }, { n: 18, src: 'assets/card32.jpg', bg: 'assets/card_bg32.jpg', ob: 'assets/card_obj32.png', box: [0.2166, 0.1945, 0.824, 0.6987] }, { n: 13, src: 'assets/card33.jpg', bg: 'assets/card_bg33.jpg', ob: 'assets/card_obj33.png', box: [0.1892, 0.2548, 0.9037, 0.7431] }, { n: 7, src: 'assets/card34.jpg', bg: 'assets/card_bg34.jpg', ob: 'assets/card_obj34w.png', obr: [0.25, 0.0772, 1.0355, 0.888], box: [0.25, 0.0772, 0.9983, 0.9641] }];
 // 手機直式：卡牌寬 w（vw）、扇形半徑 R（vw）、中間卡牌中心高度 cy（畫面高的比例）、放大時寬 fw（vw）／高 fh（畫面高的比例）、中心 fy
-const FANHAND = { swipe: 650, gain: 1.6, out: 0.5 };
+const FANHAND = { dead: 0.22, speed: 34, out: 0.5 }; // 收錄手勢：dead＝中間不捲動的範圍（畫面寬的比例）；speed＝手放到最邊邊時每秒轉幾度；out＝選取後手移開多久取消
 const FANM = { w: 53, R: 138, cy: 0.5, fw: 78, fh: 0.66, fy: 0.47 };
 const FAN = { step: 9.5, c: 4.4, R: 105, py: -63, w: 25, ratio: 946 / 592, hover: 2.2, hoverGap: 4.5, spread: 5, focus: { y: 27.4, h: 47 }, wave: 0.01, tilt: 10 };
 // 互動 7 花莖的每一個字（從設計稿 01 切出，並在設計稿 02 找到同一個字的位置）：a＝01 的位置 [x,y,w,h]、t＝02 的位置（null＝這個字在 02 被併進花頭，跟著花頭走並淡出）、
@@ -2402,19 +2402,10 @@ class Component extends DCLogic {
     const f = this._fan, box = this.fanRef && this.fanRef.current, F = FANHAND; if (!f || !box) return;
     dot.style.opacity = '1';
     const lim = (v) => Math.max(-FAN.c * FAN.step, Math.min((CARDS.length - 1 - FAN.c) * FAN.step, v));
-    // 左右滑動：張開手掌整隻手移動，或食指快速左右揮動
-    // 只在鏡頭有新的一格手部資料時計算移動（鏡頭約 30 格／秒，畫面 60 格／秒）
-    let dx = 0; const hT = N.handT || now;
-    if (hT !== N.fhT) {
-      const sdt = N.fhT ? (hT - N.fhT) / 1000 : 0; N.fhT = hT;
-      if (sdt > 0.25) N.fpx = null; // 手剛出現（或中斷後回來）：不算移動
-      const hx = N.palm && N.pc ? N.pc.x : x, dx0 = N.fpx == null ? 0 : hx - N.fpx; dx = Math.abs(dx0) > 260 ? 0 : dx0; N.fpx = hx;
-      N.fvx = (N.fvx || 0) * 0.5 + (dx / Math.max(sdt, 1 / 60)) * 0.5;
-    }
-    const sw = N.palm || Math.abs(N.fvx) > F.swipe;
-    if (sw) N.fswT = now;
-    const swiping = now - (N.fswT || 0) < 350;
-    if (sw && f.sel < 0) f.offT = lim(f.offT - dx / f.u * 0.8 * F.gain);
+    // 手的位置決定捲動：手靠右邊＝卡片往右滑、靠左邊＝往左滑；中間一段（FANHAND.dead）不動，越靠邊越快
+    const hx = N.palm && N.pc ? N.pc.x : x, rel = (hx - innerWidth / 2) / (innerWidth / 2), over = Math.max(0, Math.abs(rel) - F.dead) / (1 - F.dead);
+    const swiping = f.sel < 0 && over > 0;
+    if (swiping) f.offT = lim(f.offT - Math.sign(rel) * over * over * F.speed * Math.min(dt, 0.05));
     dot.style.transform = `translate(${(N.palm && N.pc ? N.pc.x : x).toFixed(1)}px,${(N.palm && N.pc ? N.pc.y : y).toFixed(1)}px)${N.palm ? ' scale(1.6)' : ''}`;
     f.px = x; f.py = y;
     const el = document.elementFromPoint(x, y), btn = el && el.closest && el.closest('button'), btns = Array.from(box.children).filter((b) => b.tagName === 'BUTTON');

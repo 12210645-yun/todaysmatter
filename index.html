@@ -241,7 +241,6 @@ button,input{font-family:inherit}
 
 /* 手機：投影、泡泡的畫布滿版（不會在互動畫面的邊緣切出一條線） */
 @media (max-aspect-ratio: 4/5) {
-  .fbC { position: fixed !important; left: 0 !important; top: 0 !important; width: 100vw !important; height: 100vh !important; }
   .ixName, .ixLogo, .ixCap, .ixDoneB, .ixGest { z-index: 20 !important; }
 }
 </style>
@@ -448,6 +447,10 @@ button,input{font-family:inherit}
     <div ref="{{skyRef}}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; background: #0D0E12; pointer-events: none"></div>
   </sc-if>
 
+  <!-- 滿版畫布（在互動畫面外層，手機直式也能鋪滿整個螢幕；座標仍對齊互動畫面） -->
+  <sc-if value="{{isStroke}}" hint-placeholder-val="{{ false }}"><canvas class="fbC" ref="{{strokeRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2"></canvas></sc-if>
+  <sc-if value="{{isBubble}}" hint-placeholder-val="{{ false }}"><canvas class="fbC" ref="{{bubRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2"></canvas><canvas class="fbC" ref="{{gooRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; filter: url(#gooBubV2)"></canvas></sc-if>
+  <sc-if value="{{isRadical}}" hint-placeholder-val="{{ false }}"><canvas class="fbC" ref="{{radRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; filter: {{inkFilter}}"></canvas></sc-if>
   <div ref="{{stageRef}}" class="ixStage" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; container-type: size; z-index: 3">
     <!-- 公版：觀者名 + 提問 + logo -->
     <div class="ixName" style="position: absolute; left: 4.4cqw; top: 4.2cqh; max-width: 70cqw">
@@ -467,9 +470,8 @@ button,input{font-family:inherit}
     <!-- 互動 2｜如夢幻泡影：碰到的字化成泡泡雲，再像泡影一樣散去 -->
     <sc-if value="{{isBubble}}" hint-placeholder-val="{{ false }}">
       <p class="sr">一切有為法，如夢幻泡影，如露亦如電，應作如是觀。</p>
-      <canvas class="fbC" ref="{{bubRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
       <svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><filter id="gooBubV2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="4"></feGaussianBlur><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"></feColorMatrix></filter></defs></svg>
-      <canvas class="fbC" ref="{{gooRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: url(#gooBubV2)"></canvas>
+      
     </sc-if>
 
     <!-- 互動 11｜若見諸相非相：鏡頭在文字的空間裡前進、後退、左右探索 -->
@@ -513,7 +515,6 @@ button,input{font-family:inherit}
     <sc-if value="{{isStroke}}" hint-placeholder-val="{{ false }}">
       <p class="sr">如來所得阿耨多羅三藐三菩提，於是中無實無虛。</p>
       <div ref="{{i16Imgs}}" style="display: none"><img src="assets/i16_atlas.png" alt=""></div>
-      <canvas class="fbC" ref="{{strokeRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
       <sc-if value="{{strokeTut}}" hint-placeholder-val="{{ false }}">
         <div class="tutIn" onClick="{{skipTut}}" style="position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(28,28,28,.78); color: #FFFFFF; font-family: 'ZevHeiTC-N Web', sans-serif; cursor: pointer">
           <svg viewBox="0 0 120 120" aria-hidden="true" style="width: 7.5cqw; height: 7.5cqw; overflow: visible">
@@ -537,7 +538,6 @@ button,input{font-family:inherit}
     <sc-if value="{{isRadical}}" hint-placeholder-val="{{ false }}">
       <p class="sr">不應取法，不應取非法。</p>
       <div ref="{{i17Imgs}}" style="display: none"><img src="assets/i17_base.png" alt=""><img src="assets/i17_bu_a.png" alt=""><img src="assets/i17_bu_b.png" alt=""><img src="assets/i17_xin_a.png" alt=""><img src="assets/i17_xin_b.png" alt=""><img src="assets/i17_shui_a.png" alt=""><img src="assets/i17_shui_b.png" alt=""><img src="assets/i17_fei.png" alt=""></div>
-      <canvas ref="{{radRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: {{inkFilter}}"></canvas>
     </sc-if>
 
     <!-- 互動 20｜若心有住：手指快速劃過繩子剪斷 → 文字彈開、自由漂浮 → 繩子重新纏繞，無限循環 -->
@@ -961,6 +961,8 @@ const I4 = { cx: 959.5, cy: 612, r: 386.5, lift: 90, knocks: 4, s3: [[613,81,255
 // 互動 13（立體版）：環的半寬 w、厚度 th（以大環半徑為 1）；spin＝自轉速度；flow＝字沿著環流動的速度
 const I13G = { w: 0.31, th: 0.075, spin: 0.32, flow: 0.012, inner: 640 / 1500, font: "700 140px 'ZevHeiTC-N Web', sans-serif" };
 // 互動 17：設計稿 8000×4500。每個部首：box＝圖片左上角、h＝歸位時的中心、f＝飄在空中的位置與角度（度）、g＝同一種部首可以互換位置
+// 手機直式的互動 17：split＝第二行從哪裡開始（設計稿 x）；shift／lineH＝第二行往左移、往下移多少；dx／dy＝整段置中；fx／fy＝部首飄散範圍的左右／上下倍率
+const I17M = { split: 3974, shift: 2894, lineH: 820, dx: 1430, dy: -425, fx: 0.42, fy: 1.9 };
 const I17 = { base: [1080, 1940], snap: 320, stay: 5, pieces: [
   { g: 'bu', box: [1432, 2143], h: [1562.9, 2270.8], f: [5077.9, 3161.5, 0] },
   { g: 'bu', box: [4326, 2143], h: [4457.4, 2270.8], f: [757.9, 3232.3, 0] },
@@ -1163,7 +1165,7 @@ const SAND = {
 const IDLE = { qian: 90, jing: 60 };
 // 手機直式（寬高比小於 4:5）：sandW＝畫面寬對應的設計稿寬度（越小金字越大）、cx/cyD＝對準畫面中心的設計稿座標、cy＝放在畫面高度的比例
 // 手機直式的互動畫面：每個互動「本體」在 16:9 畫面中的範圍 [左, 右, 上, 下]（%），會放大到剛好塞進 IXM_R（畫面比例：名字下方到手勢圖示上方）
-const IXM = { 1: [30, 70, 15, 88], 2: [15, 90, 30, 82], 4: [28, 72, 12, 96], 7: [20, 80, 10, 78], 13: [25, 75, 15, 80], 16: [25, 75, 18, 88], 17: [5, 90, 15, 90], 18: [5, 95, 35, 80], 20: [22, 78, 18, 95] };
+const IXM = { 1: [30, 70, 15, 88], 2: [15, 90, 30, 82], 4: [28, 72, 12, 96], 7: [20, 80, 10, 78], 13: [25, 75, 15, 80], 16: [25, 75, 18, 88], 17: [29, 71, 32, 68], 18: [5, 95, 35, 80], 20: [22, 78, 18, 95] };
 const IXM_R = { x0: 0.03, x1: 0.97, y0: 0.14, y1: 0.815 };
 const MOB = { selAt: [0.49, 0.52],  sandW: 4300, cx: 4050, cyD: 2250, cy: 0.49 };
 const isMob = () => window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
@@ -2532,7 +2534,7 @@ class Component extends DCLogic {
     const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(rc.width * dpr), h = Math.round(rc.height * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, rc.width, rc.height);
-    let sr = rc; if (isMob() && cv.classList.contains('fbC')) { const st = cv.closest('.ixStage'); if (st) sr = st.getBoundingClientRect(); } // 手機：畫布滿版，座標仍對齊互動畫面
+    let sr = rc; if (cv.classList.contains('fbC')) { const st = this.stageRef && this.stageRef.current; if (st) sr = st.getBoundingClientRect(); } // 手機：畫布滿版，座標仍對齊互動畫面
     const FW = Math.min(sr.width, sr.height * CW / CH), FH = FW * CH / CW, ox = sr.left - rc.left + (sr.width - FW) / 2, oy = sr.top - rc.top + (sr.height - FH) / 2, k = FW / CW;
     return { g, rc, k, X: (x) => ox + x * k, Y: (y) => oy + y * k, toC: (px, py) => ({ x: (px - rc.left - ox) / k, y: (py - rc.top - oy) / k }) };
   }
@@ -3454,11 +3456,14 @@ void main() {
     const F = this.frame(this.radRef.current, 8000, 4500); if (!F) return;
     const im = this.imgs('i17Imgs'); if (im.length < 8 || !im.every(ready)) return;
     const g = F.g, k = F.k, T = now / 1000, P = I17.pieces;
-    const floatPose = (q, st) => ({ x: q.f[0] + 70 * Math.sin(0.55 * T + st.p1) + 30 * Math.sin(1.3 * T + st.p2), y: q.f[1] + 55 * Math.cos(0.47 * T + st.p2) + 25 * Math.sin(1.1 * T + st.p1), r: q.f[2] + 7 * Math.sin(0.6 * T + st.p1) });
-    const homeOf = (slot) => ({ x: P[slot].h[0], y: P[slot].h[1], r: 0 });
+    // 手機直式：「不應取法，／不應取非法」排成兩行（I17M 可調），部首飄散的範圍改成直的
+    const mob = isMob(), M = I17M, L = (x, y) => { if (!mob) return [x, y]; if (x >= M.split) { x -= M.shift; y += M.lineH; } return [x + M.dx, y + M.dy]; };
+    const HP = P.map((q) => L(q.h[0], q.h[1])), FP = P.map((q) => mob ? [4000 + (q.f[0] - 4000) * M.fx, 2250 + (q.f[1] - 2250) * M.fy, q.f[2]] : q.f);
+    const floatPose = (q, st) => { const f = FP[P.indexOf(q)]; return { x: f[0] + 70 * Math.sin(0.55 * T + st.p1) + 30 * Math.sin(1.3 * T + st.p2), y: q.f[1] + 55 * Math.cos(0.47 * T + st.p2) + 25 * Math.sin(1.1 * T + st.p1), r: f[2] + 7 * Math.sin(0.6 * T + st.p1) }; };
+    const homeOf = (slot) => ({ x: HP[slot][0], y: HP[slot][1], r: 0 });
     const pt = ix.pt && (ix.fromHand || ix.pressed) ? F.toC(ix.pt.x, ix.pt.y) : null;
     const size = (i) => { const m = im[i + 1]; return Math.max(m.naturalWidth, m.naturalHeight); };
-    const freeSlot = (i, x, y, lim) => { let best = -1, bd = lim; P.forEach((q, s2) => { if (q.g !== P[i].g || (ix.slots[s2] !== -1 && ix.slots[s2] !== i)) return; const d = Math.hypot(x - q.h[0], y - q.h[1]); if (d < bd) { bd = d; best = s2; } }); return best; };
+    const freeSlot = (i, x, y, lim) => { let best = -1, bd = lim; P.forEach((q, s2) => { if (q.g !== P[i].g || (ix.slots[s2] !== -1 && ix.slots[s2] !== i)) return; const d = Math.hypot(x - HP[s2][0], y - HP[s2][1]); if (d < bd) { bd = d; best = s2; } }); return best; };
     const dock = (i, slot) => { const st = ix.pcs[i]; st.mode = 'dock'; st.slot = slot; ix.slots[slot] = i; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; ix.grab = -1; ix.ever.add(i); if (ix.ever.size >= P.length && !this.state.caption) { this.setState({ caption: CAPTIONS[17] }); clearTimeout(this._capT); this._capT = setTimeout(() => { if (this._ix === ix) this.finish(); }, 1800); } this.playTick && this.playTick(); };
     const sendBack = (i) => { const st = ix.pcs[i]; if (st.slot >= 0) ix.slots[st.slot] = -1; st.slot = -1; st.mode = 'back'; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; if (ix.grab === i) ix.grab = -1; };
     // ---- 抓取
@@ -3488,14 +3493,16 @@ void main() {
       else if (st.mode === 'back') { const u = ease((T - st.t0) / 1.6), fp = floatPose(q, st); st.x = st.from.x + (fp.x - st.from.x) * u; st.y = st.from.y + (fp.y - st.from.y) * u; st.r = st.from.r + (fp.r - st.from.r) * u; if (u >= 1) st.mode = 'float'; }
     });
     // ---- 畫：字（缺部首的地方是淡灰色）→ 拖曳中靠近時，提示可以放的位置 → 部首
-    g.drawImage(im[0], F.X(I17.base[0]), F.Y(I17.base[1]), im[0].naturalWidth * k, im[0].naturalHeight * k);
+    if (!mob) g.drawImage(im[0], F.X(I17.base[0]), F.Y(I17.base[1]), im[0].naturalWidth * k, im[0].naturalHeight * k);
+    else { const b0 = im[0], cut = M.split - I17.base[0], bw = b0.naturalWidth, bh = b0.naturalHeight, a = L(I17.base[0], I17.base[1]), c = L(M.split, I17.base[1]);
+      g.drawImage(b0, 0, 0, cut, bh, F.X(a[0]), F.Y(a[1]), cut * k, bh * k); g.drawImage(b0, cut, 0, bw - cut, bh, F.X(c[0]), F.Y(c[1]), (bw - cut) * k, bh * k); }
     const drawPiece = (i, x, y, r, alpha, shadow) => {
       const q = P[i], m = im[i + 1];
       g.save(); g.globalAlpha = alpha; g.translate(F.X(x), F.Y(y)); g.rotate(r * Math.PI / 180);
       if (shadow) { g.shadowColor = 'rgba(0,0,0,.16)'; g.shadowBlur = 40 * k; g.shadowOffsetY = 36 * k; }
       g.drawImage(m, -(q.h[0] - q.box[0]) * k, -(q.h[1] - q.box[1]) * k, m.naturalWidth * k, m.naturalHeight * k); g.restore();
     };
-    if (ix.grab >= 0) { const st = ix.pcs[ix.grab], s2 = freeSlot(ix.grab, st.x, st.y, 1400); if (s2 >= 0) { const d = Math.hypot(st.x - P[s2].h[0], st.y - P[s2].h[1]), a2 = Math.max(0, 1 - d / 1400); g.save(); g.filter = 'none'; drawPiece(ix.grab, P[s2].h[0], P[s2].h[1], 0, 0.12 + 0.3 * a2, false); g.restore(); } }
+    if (ix.grab >= 0) { const st = ix.pcs[ix.grab], s2 = freeSlot(ix.grab, st.x, st.y, 1400); if (s2 >= 0) { const d = Math.hypot(st.x - HP[s2][0], st.y - HP[s2][1]), a2 = Math.max(0, 1 - d / 1400); g.save(); g.filter = 'none'; drawPiece(ix.grab, HP[s2][0], HP[s2][1], 0, 0.12 + 0.3 * a2, false); g.restore(); } }
     const order = ix.pcs.map((st, i) => i).sort((p, q) => { const rk = (st) => st.mode === 'dock' ? 0 : st.mode === 'drag' ? 2 : 1; return rk(ix.pcs[p]) - rk(ix.pcs[q]); });
     order.forEach((i) => { const st = ix.pcs[i]; drawPiece(i, st.x, st.y, st.r, 1, st.mode !== 'dock'); });
     // 手指位置＋停留抓取的進度
@@ -3793,7 +3800,7 @@ void main() {
   // ---- 互動 2：碰到的字融化成一大團白色泡沫（細黑邊），接著一顆顆順著手勢方向飄散、破掉；手離開後字慢慢回來 ----
   tickBubble(ix, R, cq, dt, now) {
     const cv = this.bubRef.current; if (!cv) return;
-    const CR = isMob() ? cv.getBoundingClientRect() : R; // 手機：泡泡畫布滿版（泡泡可以飄到整個螢幕）
+    const CR = cv.getBoundingClientRect(); // 泡泡畫布滿版（泡泡可以飄到整個螢幕），座標對齊互動畫面 R
     const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(CR.width * dpr), ch = Math.round(CR.height * dpr);
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
     const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cw, ch);

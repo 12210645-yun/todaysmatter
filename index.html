@@ -963,7 +963,7 @@ const I13G = { w: 0.31, th: 0.075, spin: 0.32, flow: 0.012, inner: 640 / 1500, f
 // 互動 17：設計稿 8000×4500。每個部首：box＝圖片左上角、h＝歸位時的中心、f＝飄在空中的位置與角度（度）、g＝同一種部首可以互換位置
 // 手機直式的互動 17：split＝第二行從哪裡開始（設計稿 x）；shift／lineH＝第二行往左移、往下移多少；dx／dy＝整段置中；fx／fy＝部首飄散範圍的左右／上下倍率
 const I17M = { split: 3974, shift: 2894, lineH: 820, dx: 1430, dy: -425, fx: 0.42, fy: 1.9 };
-const I17 = { base: [1080, 1940], snap: 320, stay: 5, pieces: [
+const I17 = { need: 2, /* need＝歸位幾個部首就算體驗完成 */ base: [1080, 1940], snap: 320, stay: 5, pieces: [
   { g: 'bu', box: [1432, 2143], h: [1562.9, 2270.8], f: [5077.9, 3161.5, 0] },
   { g: 'bu', box: [4326, 2143], h: [4457.4, 2270.8], f: [757.9, 3232.3, 0] },
   { g: 'xin', box: [1768, 2344], h: [2009.8, 2440.5], f: [1988.9, 1028.1, 15] },
@@ -973,7 +973,8 @@ const I17 = { base: [1080, 1940], snap: 320, stay: 5, pieces: [
   { g: 'fei', box: [5755, 1968], h: [5917.1, 2246.5], f: [5858.7, 1372.6, -24] }] };
 // 互動結束時出現在畫面下方、解釋互動意思的一句話（之後其他互動有的話加在這裡）
 // 依互動頁面公版：ZevHeiTC-N 350、27pt（畫面寬 1.406cqw）、C80 A20、字距加寬、水平縮 81%；中心在畫面高 87.3% 處
-const CAPTIONS = { 18: '[當介入條件改變，事物的狀態也隨之變化，沒有固定不變的本質]', 1: '[任一時間都無法留住]', 2: '[世事無常如幻影，平常心看待就好]', 7: '[眼前的一切皆會隨時間變化，不必執著於當下的模樣]', 4: '[打破原有的認知框架]', 16: '[看不見、抓不住，不代表不存在]', 17: '[別執著形式，也別執著於空無]', 11: '[不執著於表象，看見本質]', 13: '[看似有始有終，實則無盡延續]' };
+const CAP_LEAD = 1500; // 說明句出現後多久（毫秒）才出現「完整解析」
+const CAPTIONS = { 20: '[試著讓「心」不被任何表象與念頭綁住]', 18: '[當介入條件改變，事物的狀態也隨之變化，沒有固定不變的本質]', 1: '[任一時間都無法留住]', 2: '[世事無常如幻影，平常心看待就好]', 7: '[眼前的一切皆會隨時間變化，不必執著於當下的模樣]', 4: '[打破原有的認知框架]', 16: '[看不見、抓不住，不代表不存在]', 17: '[別執著形式，也別執著於空無]', 11: '[不執著於表象，看見本質]', 13: '[看似有始有終，實則無盡延續]' };
 // 互動 13：只用文字組成的 3D 莫比烏斯環（參考螢幕錄製的環）：帶子很寬，一側立成牆、另一側平躺，繞一圈翻半面。
 // 每個字像一片橫跨帶寬的板子，沿著帶子流動；大環裡面再放一個同樣的小環。
 // rings：cx、cy＝中心（設計稿 8000×4500 像素），R＝半徑；bw＝帶寬（半徑的比例）；gw＝每個字沿帶子方向的寬；gh＝字高佔帶寬的比例；
@@ -1165,7 +1166,7 @@ const SAND = {
 const IDLE = { qian: 90, jing: 60 };
 // 手機直式（寬高比小於 4:5）：sandW＝畫面寬對應的設計稿寬度（越小金字越大）、cx/cyD＝對準畫面中心的設計稿座標、cy＝放在畫面高度的比例
 // 手機直式的互動畫面：每個互動「本體」在 16:9 畫面中的範圍 [左, 右, 上, 下]（%），會放大到剛好塞進 IXM_R（畫面比例：名字下方到手勢圖示上方）
-const IXM = { 1: [30, 70, 15, 88], 2: [15, 90, 30, 82], 4: [28, 72, 12, 96], 7: [20, 80, 10, 78], 13: [25, 75, 15, 80], 16: [25, 75, 18, 88], 17: [29, 71, 32, 68], 18: [5, 95, 35, 80], 20: [22, 78, 18, 95] };
+const IXM = { 1: [30, 70, 15, 88], 2: [15, 90, 30, 82], 4: [28, 72, 12, 96], 7: [18, 82, 8, 84, -0.06], 13: [25, 75, 15, 80], 16: [25, 75, 18, 88], 17: [29, 71, 32, 68], 18: [5, 95, 35, 80], 20: [22, 78, 18, 95] };
 const IXM_R = { x0: 0.03, x1: 0.97, y0: 0.14, y1: 0.815 };
 const MOB = { selAt: [0.49, 0.52],  sandW: 4300, cx: 4050, cyD: 2250, cy: 0.49 };
 const isMob = () => window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
@@ -2432,7 +2433,7 @@ class Component extends DCLogic {
     if (box) {
       const vw = innerWidth, vh = innerHeight, R = IXM_R, rw = (R.x1 - R.x0) * vw, rh = (R.y1 - R.y0) * vh;
       const S = Math.min(rw / ((box[1] - box[0]) / 100), rh / ((box[3] - box[2]) / 100 * 0.5625));
-      const L = (R.x0 + R.x1) / 2 * vw - S * (box[0] + box[1]) / 200, T = (R.y0 + R.y1) / 2 * vh - S * 0.5625 * (box[2] + box[3]) / 200;
+      const L = (R.x0 + R.x1) / 2 * vw - S * (box[0] + box[1]) / 200, T = ((R.y0 + R.y1) / 2 + (box[4] || 0)) * vh - S * 0.5625 * (box[2] + box[3]) / 200; // box[4]＝整個往上（負）／下移多少（畫面高的比例）
       key = S.toFixed(1) + ',' + L.toFixed(1) + ',' + T.toFixed(1);
       if (key !== this._fitK) { rs.setProperty('--ixW', S.toFixed(1) + 'px'); rs.setProperty('--ixL', L.toFixed(1) + 'px'); rs.setProperty('--ixT', T.toFixed(1) + 'px'); }
     } else if (this._fitK !== 'off') { rs.removeProperty('--ixW'); rs.removeProperty('--ixL'); rs.removeProperty('--ixT'); }
@@ -2441,7 +2442,7 @@ class Component extends DCLogic {
   _tick(now) {
     const ix = this._ix; if (!ix) return;
     this._raf = requestAnimationFrame(this._tick);
-    this.fitStage();
+    this.fitStage(); this.finTick(ix, now);
     if (this.state.gestOn) this.ensureGest();
     const dt = Math.min(0.05, (now - ix.last) / 1000); ix.last = now;
     const v = this.videoRef.current, W = window.innerWidth, H = window.innerHeight;
@@ -2524,7 +2525,17 @@ class Component extends DCLogic {
   // 互動 16：操作教學結束 → 正式互動
   endTut() { clearTimeout(this._tut); if (this.state.s16tut) this.setState({ s16tut: false, hintBig: false }); }
   engage() { if (this.state.hintBig) { clearTimeout(this._hb); this._hb = setTimeout(() => this.setState({ hintBig: false }), 900); } }
-  finish() { if (!this.state.ixDone) this.setState({ ixDone: true, hintBig: false }); }
+  // 完成：先出現說明句，CAP_LEAD 毫秒後才出現「完整解析」（每個互動都一樣）
+  finish() {
+    if (this.state.ixDone || !this._ix) return;
+    const ix = this._ix, cap = CAPTIONS[this.state.got];
+    if (!this.state.caption && cap) this.setState({ caption: cap });
+    ix.finReq = true;
+  }
+  finTick(ix, now) {
+    if (this.state.caption && !ix.capAt) ix.capAt = now;
+    if (ix.finReq && !this.state.ixDone && (!CAPTIONS[this.state.got] || (ix.capAt && now - ix.capAt > CAP_LEAD))) this.setState({ ixDone: true, hintBig: false });
+  }
   toAnalysis() { this.goTo('analysis'); }
 
   // 畫布：依設計稿比例（CW×CH）放進畫面，回傳畫筆與座標換算
@@ -3464,7 +3475,7 @@ void main() {
     const pt = ix.pt && (ix.fromHand || ix.pressed) ? F.toC(ix.pt.x, ix.pt.y) : null;
     const size = (i) => { const m = im[i + 1]; return Math.max(m.naturalWidth, m.naturalHeight); };
     const freeSlot = (i, x, y, lim) => { let best = -1, bd = lim; P.forEach((q, s2) => { if (q.g !== P[i].g || (ix.slots[s2] !== -1 && ix.slots[s2] !== i)) return; const d = Math.hypot(x - HP[s2][0], y - HP[s2][1]); if (d < bd) { bd = d; best = s2; } }); return best; };
-    const dock = (i, slot) => { const st = ix.pcs[i]; st.mode = 'dock'; st.slot = slot; ix.slots[slot] = i; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; ix.grab = -1; ix.ever.add(i); if (ix.ever.size >= P.length && !this.state.caption) { this.setState({ caption: CAPTIONS[17] }); clearTimeout(this._capT); this._capT = setTimeout(() => { if (this._ix === ix) this.finish(); }, 1800); } this.playTick && this.playTick(); };
+    const dock = (i, slot) => { const st = ix.pcs[i]; st.mode = 'dock'; st.slot = slot; ix.slots[slot] = i; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; ix.grab = -1; ix.ever.add(i); if (ix.ever.size >= Math.min(P.length, I17.need) && !this.state.caption) { this.setState({ caption: CAPTIONS[17] }); clearTimeout(this._capT); this._capT = setTimeout(() => { if (this._ix === ix) this.finish(); }, 1800); } this.playTick && this.playTick(); };
     const sendBack = (i) => { const st = ix.pcs[i]; if (st.slot >= 0) ix.slots[st.slot] = -1; st.slot = -1; st.mode = 'back'; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; if (ix.grab === i) ix.grab = -1; };
     // ---- 抓取
     if (ix.grab < 0) {

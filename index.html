@@ -260,6 +260,17 @@ button,input{font-family:inherit}
   <svg viewBox="0 0 34 34" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg)"><circle cx="17" cy="17" r="15" fill="none" stroke="#CCA250" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25"></circle></svg>
 </div>
 
+<!-- 在 LINE／IG／FB 裡開啟時的提示：這些 App 的內建瀏覽器常常不能用鏡頭 -->
+<sc-if value="{{inAppShow}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="建議用瀏覽器開啟" style="position: fixed; left: 4vw; right: 4vw; top: 2.5vh; z-index: 9000; background: rgba(20,20,20,.92); color: #FFFFFF; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.6; letter-spacing: .04em; box-shadow: 0 6px 24px rgba(0,0,0,.25)">
+  <div>目前在 App 內開啟，可能無法使用鏡頭手部互動。建議用 <b>Safari</b> 或 <b>Chrome</b> 開啟：點右上／右下角「⋯」→「用瀏覽器開啟」，或複製網址貼到瀏覽器。</div>
+  <div style="display: flex; gap: 10px; margin-top: 10px; justify-content: flex-end">
+    <button onClick="{{copyUrl}}" style="font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 0; background: #CCA250; color: #FFFFFF; cursor: pointer">{{copyLabel}}</button>
+    <button onClick="{{closeInApp}}" style="font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #FFFFFF; cursor: pointer">先繼續</button>
+  </div>
+</div>
+</sc-if>
+
 <!-- ============ 00 進場：線條組成 logo（白底黑字） ============ -->
 <sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
 <section style="position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6vh; background: #FFFFFF">
@@ -432,6 +443,7 @@ button,input{font-family:inherit}
 <!-- ============ 04 互動體驗（公版：鏡頭畫面為底） ============ -->
 <sc-if value="{{isInteract}}" hint-placeholder-val="{{ false }}">
 <section onWheel="{{ixWheel}}" onPointerMove="{{ixMove}}" onPointerDown="{{ixDown}}" onPointerUp="{{ixUp}}" onPointerCancel="{{ixUp}}" onPointerLeave="{{ixLeave}}" style="position: relative; height: 100vh; min-height: 480px; width: 100%; overflow: hidden; background: {{ixBg}}; touch-action: none; user-select: none; -webkit-user-select: none; cursor: {{ixCursor}}">
+  <sc-if value="{{touchTipShow}}" hint-placeholder-val="{{ false }}"><div aria-live="polite" style="position: fixed; left: 50%; top: 13.5vh; transform: translateX(-50%); z-index: 25; background: rgba(20,20,20,.78); color: #FFFFFF; font-size: 13px; letter-spacing: .06em; padding: 7px 16px; border-radius: 999px; white-space: nowrap; pointer-events: none">{{touchTipText}}</div></sc-if>
   <div aria-hidden="true" style="display: none">
     <img ref="{{i2r0}}" src="assets/i2_01.png" alt=""><img ref="{{i2r1}}" src="assets/i2_02.png" alt=""><img ref="{{i2r2}}" src="assets/i2_03.png" alt=""><img ref="{{i2r3}}" src="assets/i2_04.png" alt=""><img ref="{{i2r4}}" src="assets/i2_05.png" alt=""><img ref="{{i2r5}}" src="assets/i2_06.png" alt=""><img ref="{{i2r6}}" src="assets/i2_07.png" alt="">
     <img ref="{{blurImgRef}}" src="assets/i18n_blur.png" alt=""><img ref="{{sharpImgRef}}" src="assets/i18n_sharp.png" alt="">
@@ -1074,6 +1086,14 @@ const DONE_BEADS = Array.from({ length: 18 }, (_, i) => { const a = i / 18 * Mat
 
 // ===================== MediaPipe 手部辨識 =====================
 const MP_VER = '0.10.14';
+// ===== 手機順暢度 =====
+// LOWQ＝偵測到手機跑不動時自動開啟：畫面解析度降到 1 倍、手部辨識每秒約 15 次
+let LOWQ = false;
+function qDpr() { return Math.min(LOWQ ? 1 : (isMob() ? 1.5 : 2), window.devicePixelRatio || 1); }
+// 在 LINE／IG／FB 等 App 裡直接開啟（常常不能用鏡頭）
+const INAPP = /Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Threads|KAKAOTALK/i.test(navigator.userAgent || '');
+// 手部辨識程式放在自己網站的 mediapipe 資料夾（找不到時才用外部 CDN）
+const MP_LOCAL = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '') + 'mediapipe';
 const MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@' + MP_VER;
 const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 let HL = null, HL_P = null;
@@ -1081,8 +1101,9 @@ function loadHands() {
   if (HL) return Promise.resolve(HL);
   if (HL_P) return HL_P;
   HL_P = (async () => {
-    const mod = await import(MP_BASE + '/vision_bundle.mjs');
-    const files = await mod.FilesetResolver.forVisionTasks(MP_BASE + '/wasm');
+    let mod, base = MP_LOCAL;
+    try { if (!/^https?:/.test(MP_LOCAL)) throw 0; mod = await import(MP_LOCAL + '/vision_bundle.mjs'); } catch (e) { base = MP_BASE; mod = await import(MP_BASE + '/vision_bundle.mjs'); }
+    const files = await mod.FilesetResolver.forVisionTasks(base + '/wasm');
     const opts = (d) => ({ baseOptions: { modelAssetPath: MP_MODEL, delegate: d }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
     try { HL = await mod.HandLandmarker.createFromOptions(files, opts('GPU')); }
     catch (e) { HL = await mod.HandLandmarker.createFromOptions(files, opts('CPU')); }
@@ -1673,9 +1694,13 @@ class Component extends DCLogic {
   }
   sandDraw(now) {
     const sd = this._sd, cv = this.sandRef.current; if (!cv) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), b = this.sandBox();
+    const dpr = qDpr(), b = this.sandBox();
     const W = Math.round(b.vw * dpr), H = Math.round(b.vh * dpr);
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    if (sd.last && !sd.pfDone) { // 剛開始的幾秒量一下每格畫面要多久；太慢（低於約 38 格／秒）就自動切到省效能模式
+      const fd = now - sd.last; if (fd < 200) { sd.pfN = (sd.pfN || 0) + 1; sd.pfS = (sd.pfS || 0) + fd; }
+      if (sd.pfN >= 90) { sd.pfDone = true; if (sd.pfS / sd.pfN > 26 && !LOWQ) { LOWQ = true; this.setState({ lowq: true }); } }
+    }
     const t = (now - sd.t0) / 1000, dt = Math.min(0.05, sd.last ? (now - sd.last) / 1000 : 0.016); sd.last = now;
     const bgv = this.sandV('bg', now), alpha = this.sandV('alpha', now), tight = this.sandV('tight', now), scat = this.sandV('scatter', now);
     const cs = this.sandV('cs', now), ctx0 = this.sandV('ctx', now), cty0 = this.sandV('cty', now);
@@ -1910,7 +1935,7 @@ class Component extends DCLogic {
   // 籤化為微塵（畫在籤頁最上層的畫布）：整張籤詩（含觀者名）先散成粒子，再旋轉聚攏成一顆發亮的微塵，接著交給宇宙那邊飛進去
   qianDust(rect, img, name, cb) {
     const cv = this.planeRef && this.planeRef.current; if (!cv) { cb.onGlide(); setTimeout(cb.onDot, 600); return; }
-    const dpr = Math.min(2, window.devicePixelRatio || 1), vw = window.innerWidth, vh = window.innerHeight;
+    const dpr = qDpr(), vw = window.innerWidth, vh = window.innerHeight;
     cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); cv.style.visibility = 'visible';
     const g = cv.getContext('2d');
     // 結束（或中途被打斷）時：清空並收起這張畫布（iPhone 有時只 clearRect 不會更新畫面，會留下最後一格的殘影）
@@ -1978,7 +2003,7 @@ class Component extends DCLogic {
   // （舊）摺紙飛機：已改用 qianDust，保留備用
   planeFold(rect, img, name, cb) {
     const cv = this.planeRef && this.planeRef.current; if (!cv) { cb.onGlide(); setTimeout(cb.onDot, 600); return; }
-    const dpr = Math.min(2, window.devicePixelRatio || 1), vw = window.innerWidth, vh = window.innerHeight;
+    const dpr = qDpr(), vw = window.innerWidth, vh = window.innerHeight;
     cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
     const g = cv.getContext('2d'), PW = 100, PH = 257, S = rect.w / PW, OX = rect.x, OY = rect.y;
     const T = PLANE.t, t1 = T.fold1, t2 = t1 + T.fold2, t3 = t2 + T.fold3, t4 = t3 + T.open, t5 = t4 + T.glide, t6 = t5 + T.dot;
@@ -2227,6 +2252,7 @@ class Component extends DCLogic {
   kind() { return INTERACTIONS[this.state.got] || 'clock'; }
   enterInteract() {
     if (this.state.caption) this.setState({ caption: '' }); // 上一個互動的說明句不帶過來
+    if (this.state.touchTip) this.setState({ touchTip: false });
     this.navStop();
     this.leaveInteract();
     const k = this.kind();
@@ -2407,19 +2433,20 @@ class Component extends DCLogic {
     if (k >= 1) { N.cool = now + HANDNAV.cool * 1000; N.tgt = null; btn.click(); }
   }
   async startCam() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.setState({ cam: 'none' }); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.setState({ cam: 'none', touchTip: true }); return; }
     // 鏡頭只開一次：第一次進互動時向瀏覽器要權限，之後整段瀏覽都沿用同一個鏡頭畫面，不再重複詢問
     const live = this._camStream && this._camStream.getVideoTracks().some((t) => t.readyState === 'live');
     if (!live) this.setState({ cam: 'starting' });
     try {
-      const s = live ? this._camStream : await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      const s = live ? this._camStream : await navigator.mediaDevices.getUserMedia({ video: isMob() ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } : { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); // 手機用較低解析度（手部辨識夠用、比較順）
       this._camStream = s;
       if (!this._ix) return;
       this._stream = s;
       const v = this.videoRef.current; if (v) { v.muted = true; v.srcObject = s; try { await v.play(); } catch (e) {} }
       this.setState({ cam: 'on', hands: HL ? 'ready' : 'loading' });
       loadHands().then(() => this.setState({ hands: 'ready' }), () => this.setState({ hands: 'failed' }));
-    } catch (e) { this.setState({ cam: 'denied' }); }
+    } catch (e) { this.setState({ cam: 'denied', touchTip: true }); }
+    clearTimeout(this._ttT); this._ttT = setTimeout(() => { if (this._ix && !HL) this.setState({ touchTip: true }); }, 9000); // 手部辨識 9 秒內還沒好：提示改用手指
   }
   // 滑鼠／觸控：鏡頭或手部辨識無法使用時的替代操作
   setMouse(e, down) {
@@ -2452,8 +2479,8 @@ class Component extends DCLogic {
     const v = this.videoRef.current, W = window.innerWidth, H = window.innerHeight;
     // 1) 手部辨識
     let lmPts = null;
-    if (HL && v && v.readyState >= 2 && v.videoWidth && v.currentTime !== ix.vt) {
-      ix.vt = v.currentTime;
+    if (HL && v && v.readyState >= 2 && v.videoWidth && v.currentTime !== ix.vt && !(LOWQ && now - (ix.detT || 0) < 66)) {
+      ix.vt = v.currentTime; ix.detT = now;
       try {
         const r = HL.detectForVideo(v, now);
         const s = Math.max(W / v.videoWidth, H / v.videoHeight), dw = v.videoWidth * s, dh = v.videoHeight * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
@@ -2476,7 +2503,7 @@ class Component extends DCLogic {
     // 手部骨架所有互動都顯示，但只畫該互動用到的指節（HAND_USE）；游標圓點仍只在需要指向的互動顯示
     const lc = this.lmRef.current;
     if (lc) {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = qDpr();
       if (lc.width !== Math.round(W * dpr)) { lc.width = Math.round(W * dpr); lc.height = Math.round(H * dpr); }
       const g = lc.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
       if (ix.lm && showHand) {
@@ -2546,7 +2573,7 @@ class Component extends DCLogic {
   frame(cv, CW, CH) {
     if (!cv) return null;
     const rc = cv.getBoundingClientRect(); if (!rc.width || !rc.height) return null;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(rc.width * dpr), h = Math.round(rc.height * dpr);
+    const dpr = qDpr(), w = Math.round(rc.width * dpr), h = Math.round(rc.height * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, rc.width, rc.height);
     let sr = rc; if (cv.classList.contains('fbC')) { const st = this.stageRef && this.stageRef.current; if (st) sr = st.getBoundingClientRect(); } // 手機：畫布滿版，座標仍對齊互動畫面
@@ -2647,7 +2674,7 @@ class Component extends DCLogic {
   //      前近後遠的大小與濃淡做出立體感，向中心一圈圈退去的回聲環＋飛向觀者的星塵，做出宇宙無限延伸的感覺 ----
   tickMob3(ix, R, cq, dt, now) {
     const F = this.frame(this.mobRef.current, 8000, 4500); if (!F) return;
-    const g = F.g, k = F.k, M = I13M, txt = M.text, L = txt.length, TAU = Math.PI * 2, T = now / 1000, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const g = F.g, k = F.k, M = I13M, txt = M.text, L = txt.length, TAU = Math.PI * 2, T = now / 1000, dpr = qDpr();
     // 手指繞著環的角度變化 → 流動加速（方向固定）
     let vt = 0, moving = false;
     if (ix.pt) {
@@ -2734,7 +2761,7 @@ class Component extends DCLogic {
     if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     // 宇宙無限：同一個環一層套一層往中心無限延伸，整組慢慢往外擴（最外圈淡出、最中心又生出新的一圈），手繞得越快擴得越快
     ix.zp = (ix.zp || 0) + dt * (I13.zoom + ix.vel * 0.02);
-    const frac = ix.zp % 1, Rr = I13.ratio, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const frac = ix.zp % 1, Rr = I13.ratio, dpr = qDpr();
     // 宇宙裡的微塵：從中心往外飄
     if (I13.dust && !this._m13dust) { let sd = 11; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; this._m13dust = Array.from({ length: 150 }, () => ({ a: rnd() * TAU, o: rnd(), r: 0.6 + rnd() * 2.4 })); }
     g.fillStyle = '#9A9A9A';
@@ -2969,7 +2996,7 @@ void main() {
     const ca = Math.cos(Q.tilt * Math.PI / 180), sa = Math.sin(Q.tilt * Math.PI / 180), cb = Math.cos(Q.yaw * Math.PI / 180), sb = Math.sin(Q.yaw * Math.PI / 180), cr = Math.cos(Q.roll * Math.PI / 180), sr = Math.sin(Q.roll * Math.PI / 180);
     const V = (v) => { let [x, y, z] = v; [x, y] = [x * cr - y * sr, x * sr + y * cr]; [x, z] = [x * cb + z * sb, -x * sb + z * cb]; [y, z] = [y * ca - z * sa, y * sa + z * ca]; return [x, y, z]; };
     const Lr = Q.light, Ll = Math.hypot(Lr[0], Lr[1], Lr[2]), L = [Lr[0] / Ll, Lr[1] / Ll, Lr[2] / Ll];
-    const chars = Array.from(I13.text), M = chars.length * Q.repeat, du = TAU / M, D = Q.persp * Q.R, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const chars = Array.from(I13.text), M = chars.length * Q.repeat, du = TAU / M, D = Q.persp * Q.R, dpr = qDpr();
     const items = [];
     for (let j = 0; j < M; j++) {
       const u = ix.pen + j * du, cu = Math.cos(u), su = Math.sin(u), ch2 = Math.cos(u / 2), sh2 = Math.sin(u / 2);
@@ -3128,7 +3155,7 @@ void main() {
     ix.pen = ((ix.pen || 0) + (Q.auto + ix.vel * Q.speed) * dt) % 1000; ix.travel += ix.vel * 0.45 * dt;
     if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     // 畫布大小與 16:9 版面
-    const rc = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(rc.width * dpr), H = Math.round(rc.height * dpr);
+    const rc = cv.getBoundingClientRect(), dpr = qDpr(), W = Math.round(rc.width * dpr), H = Math.round(rc.height * dpr);
     if (!W || !H) return;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const FW = Math.min(rc.width, rc.height * 16 / 9), FH = FW * 9 / 16, ox = (rc.width - FW) / 2, oy = (rc.height - FH) / 2;
@@ -3182,7 +3209,7 @@ void main() {
     if (!ix.gl && !ix.glFail) { try { this.initMobGL(ix, cv); } catch (e) { ix.glFail = true; ix.err = String(e && e.message || e); } }
     if (!ix.gl) return this.tickMob2D(ix, R, cq, dt, now);
     const G = ix.gl, gl = G.gl, rc = cv.getBoundingClientRect(); if (!rc.width) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(rc.width * dpr), H = Math.round(rc.height * dpr);
+    const dpr = qDpr(), W = Math.round(rc.width * dpr), H = Math.round(rc.height * dpr);
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     // 字型載入後重畫一次字
     if (!G.fontOK && document.fonts && document.fonts.check(I13G.font)) this.mobTexture(ix);
@@ -3551,7 +3578,7 @@ void main() {
   tickStroke(ix, R, cq, dt, now) {
     const F = this.frame(this.strokeRef.current, 8000, 4500); if (!F) return;
     const im = this.imgs('i16Imgs'); if (!im.length || !im.every(ready)) return;
-    const g = F.g, k = F.k, P = this.strokeScene(), dpr = Math.min(2, window.devicePixelRatio || 1), cam = I16.cam, [CX, CY] = I16.center;
+    const g = F.g, k = F.k, P = this.strokeScene(), dpr = qDpr(), cam = I16.cam, [CX, CY] = I16.center;
     // 1) 手掌中心＋手掌大小（越靠近鏡頭越大）；沒有鏡頭時用滑鼠（滾輪＝距離）
     let hp = null, palm = 0;
     if (this.state.s16tut) { ix.wheel = 0; ix.tutHand = ix.fromHand && ix.lm ? (ix.tutHand || 0) + dt : 0; if (ix.tutHand > 0.8) this.endTut(); } // 教學畫面：偵測到手掌約 0.8 秒就自動開始
@@ -3816,7 +3843,7 @@ void main() {
   tickBubble(ix, R, cq, dt, now) {
     const cv = this.bubRef.current; if (!cv) return;
     const CR = cv.getBoundingClientRect(); // 泡泡畫布滿版（泡泡可以飄到整個螢幕），座標對齊互動畫面 R
-    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(CR.width * dpr), ch = Math.round(CR.height * dpr);
+    const dpr = qDpr(), cw = Math.round(CR.width * dpr), ch = Math.round(CR.height * dpr);
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
     const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cw, ch);
     const kf = Math.min(R.width / 1920, R.height / 1080), sc = kf * dpr, OX = (R.left - CR.left + (R.width - 1920 * kf) / 2) * dpr, OY = (R.top - CR.top + (R.height - 1080 * kf) / 2) * dpr;
@@ -4106,7 +4133,7 @@ void main() {
     if (!this._cImg) this._cImg = {};
     const load = (src) => { let m = this._cImg[src]; if (!m) { m = this._cImg[src] = new Image(); m.src = src; } return m.complete && m.naturalWidth ? m : null; };
     const bgI = load(C.bg), ob = load(C.ob);
-    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    const dpr = qDpr(), cw = Math.round(W * dpr), ch = Math.round(H * dpr);
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
     const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
     if (n === 16) { // 無實無虛：維持原本的動態——整張卡牌變暗，一圈光在卡面上游移
@@ -4186,7 +4213,7 @@ void main() {
   }
   // 互動 18 的卡牌：卡面上的字像水波一樣扭曲，並時而模糊
   cardWave(cv, im, W, H, t, seed, blur) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    const dpr = qDpr(), cw = Math.round(W * dpr), ch = Math.round(H * dpr);
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
     const mk = (key) => { let o = this[key]; if (!o) o = this[key] = document.createElement('canvas'); if (o.width !== cw || o.height !== ch) { o.width = cw; o.height = ch; } return o; };
     const o0 = mk('_cw0'), o1 = mk('_cw1'), x0 = o0.getContext('2d'), x1 = o1.getContext('2d'), g = cv.getContext('2d');
@@ -4250,7 +4277,7 @@ void main() {
       if (al <= 0.004) return; const nv = this._i7night[idx], dn = nv ? nt : 0; if (dn < 0.995) { g.globalAlpha = al * (1 - dn); g.drawImage(im[idx], 0, 0); } // 白天版與夜晚版依夜色交替，半透明的字才不會被白天版透出來變亮
       if (nt > 0.005) { g.globalAlpha = al * (nv ? nt : 1); if (nv) g.drawImage(nv, 0, 0); else { try { g.filter = `invert(${(0.85 * nt).toFixed(2)})`; g.drawImage(im[idx], 0, 0); g.filter = 'none'; } catch (er) {} } }
     };
-    const dpr = Math.min(2, window.devicePixelRatio || 1), base = (x, y, rot) => { const c = Math.cos(rot), s2 = Math.sin(rot), sc = I7.scale, X = 960 + (x - 960) * sc, Y = 540 + (y - 540) * sc + I7.lift; g.setTransform(dpr * k * sc * c, dpr * k * sc * s2, -dpr * k * sc * s2, dpr * k * sc * c, dpr * F.X(X), dpr * F.Y(Y)); }; // 整組花：以畫面中心縮放 scale、再往上移 lift（設計稿座標）
+    const dpr = qDpr(), base = (x, y, rot) => { const c = Math.cos(rot), s2 = Math.sin(rot), sc = I7.scale, X = 960 + (x - 960) * sc, Y = 540 + (y - 540) * sc + I7.lift; g.setTransform(dpr * k * sc * c, dpr * k * sc * s2, -dpr * k * sc * s2, dpr * k * sc * c, dpr * F.X(X), dpr * F.Y(Y)); }; // 整組花：以畫面中心縮放 scale、再往上移 lift（設計稿座標）
     // 5) 每朵花的接點（花頭接在莖上的點）：從 01 的位置移到 02 的位置；花頭跟著接點，01 的花頭轉下去、換成 02 的垂落花頭
     const ee = e * e * (3 - 2 * e), x = sm(0.5, 0.8, e), lerp = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
     const H = I7.heads.map((hd) => {
@@ -4370,6 +4397,10 @@ void main() {
       gestRef: this.gestRef, gestFade: s.gestDim ? GEST_FADE : 0.6, gestL: GEST_BOX.l, gestT: GEST_BOX.t, gestBW: GEST_BOX.w, gestBH: GEST_BOX.h, gestO: s.gestOn && !s.ixDone && !(kind === 'stroke' && s.s16tut) ? (s.gestDim ? GEST_DIM : 1) : 0, gestInk: ink, gestInk2: white ? '#000000' : '#FFFFFF', gestLabel: s.gestOn ? (HINTS[kind] ? (useHand ? HINTS[kind].hand : HINTS[kind].mouse) : '') : '',
       showGuide: !!s.guide, hintBig: false && s.hintBig && !useHand && !s.guide && !(kind === 'stroke' && s.s16tut), /* 下方文字手勢提示已拿掉，只留右上角手勢圖示；要恢復就刪掉 false && */ hintSmall: !s.hintBig && !s.guide && !(kind === 'stroke' && s.s16tut), hintText: s.ixDone ? (useHand ? '把手停在「完整解析」上，前往觀看解析' : '點「完整解析」前往觀看解析') : useHand ? H.hand : H.mouse, hintAnim: H.anim, progressText,
       statusText, statusDot, ixDone: s.ixDone,
+      touchTipShow: isMob() && !!s.touchTip && !s.handOn && !s.ixDone, touchTipText: s.cam === 'denied' ? '沒有鏡頭權限：用手指在畫面上滑動來互動' : '手部偵測還沒準備好：可以先用手指滑動互動',
+      inAppShow: INAPP && !s.inAppX && (s.screen === 'intro' || s.screen === 'name' || s.screen === 'question'), copyLabel: s.inAppCopied ? '已複製' : '複製網址',
+      copyUrl: () => { const u = location.href; const ok = () => this.setState({ inAppCopied: true }); try { navigator.clipboard.writeText(u).then(ok, () => { window.prompt('複製這個網址', u); }); } catch (e) { window.prompt('複製這個網址', u); } },
+      closeInApp: () => this.setState({ inAppX: true }),
       toAnalysis: () => this.toAnalysis(),
       // 解析
       gotNum: pad(gotC.n), gotGoldBreak: brk(gotC.gold), gotPin: gotC.pin, gotMean: gotC.mean, gotTopic: (s.cat !== s.got ? userC.topic : gotC.topic),

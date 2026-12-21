@@ -169,7 +169,7 @@ button,input{font-family:inherit}
   .mqV{display:none!important}
   .mqH{display:block;position:absolute;left:0;right:0;height:5.4vw;overflow:hidden;z-index:2;pointer-events:none}
   .mqHTop{top:3vh}.mqHBot{bottom:3vh}
-  .qMq{position:fixed!important}
+  .qMq{position:absolute!important} /* 解籤頁：上方跑馬燈在頁面最上面、下方跑馬燈在頁面最底（一開始看不到） */
   .mqL,.mqR{font-size:5.3vw}
   /* 首頁／問題／讀取 */
   .hmStage{width:100vw!important;height:100vh!important;aspect-ratio:auto!important}
@@ -608,13 +608,13 @@ button,input{font-family:inherit}
   <div class="qSide mqV" aria-hidden="true" style="position: fixed; right: clamp(8px, 2.75vw, 52px); top: 0; bottom: 0; width: clamp(22px, 2.9vw, 56px); overflow: hidden">
     <div class="mqDown" style="writing-mode: vertical-rl; white-space: nowrap; font-size: clamp(22px, 3.1vw, 58px); font-weight: 300; letter-spacing: .06em; line-height: 1; color: #B8B8B8">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div>
   </div>
-  <div aria-hidden="true" class="mqH mqHTop qMq"><div class="mqL" style="color: #B8B8B8">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div></div>
-  <div aria-hidden="true" class="mqH mqHBot qMq"><div class="mqR" style="color: #B8B8B8">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div></div>
   <button onClick="{{goHome}}" aria-label="金日事宜｜回到首頁" class="hot qSide qLogo" style="position: fixed; left: 8vw; top: 4vh; width: clamp(34px, 3.75vw, 72px); padding: 0; background: transparent; border: 0; cursor: pointer; z-index: 3">
     <img src="assets/logo_stack.png" alt="金日事宜" style="display: block; width: 100%; height: auto; filter: invert(1)">
   </button>
   <!-- 版面依「前往詳解.jpg」（8000×8924）：1vw ＝ 設計稿 80px -->
   <div class="qWrap" style="position: relative; width: 100%; height: 111.55vw">
+    <div aria-hidden="true" class="mqH mqHTop qMq"><div class="mqL" style="color: #B8B8B8">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div></div>
+    <div aria-hidden="true" class="mqH mqHBot qMq"><div class="mqR" style="color: #B8B8B8">TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　TODAY'S MATTER　</div></div>
     <div class="qSide qPill" style="position: absolute; left: 41.35vw; top: 3.9vw; width: 17.3vw; height: 1.91vw; display: flex; align-items: center; justify-content: center; background: #CCA250; color: #FFFFFF; font-size: 1.12vw; font-weight: 500; letter-spacing: .12em; white-space: nowrap">往下展開 觀看解析↓</div>
     <div ref="{{qianRef}}" class="qianCard qCardM {{qianCardCls}}" style="position: absolute; left: 29.96vw; top: 8.45vw; width: 39.31vw; aspect-ratio: 827 / 2126; container-type: inline-size; color: #000; box-shadow: 0 1.4vw 3.2vw rgba(0,0,0,.16)">
       <img src="{{qianSrc}}" alt="{{qianAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
@@ -1171,6 +1171,7 @@ const IXM_R = { x0: 0.03, x1: 0.97, y0: 0.14, y1: 0.775 };
 const MOB = { selAt: [0.49, 0.52],  sandW: 4300, cx: 4050, cyD: 2250, cy: 0.49 };
 const isMob = () => window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
 // 互動11 手機版編排（依 手機響應式/若見諸相非相.jpg）：座標以畫面寬為 1；若見換成直式排列的圖
+const I11_RET = 3.5; // 若見：看到「即見如來」後停留幾秒就自動縮回全景
 const I11M_IMG = 'assets/i11m_rj.png';
 const I11M = (() => { const f = 0.375 / 0.3023, g = 0.28 / 0.2035; return [
   { x: 0.192, y: 0.315, w: 0.3938, h: 0.4111, d: 0 },
@@ -2443,6 +2444,8 @@ class Component extends DCLogic {
     const ix = this._ix; if (!ix) return;
     this._raf = requestAnimationFrame(this._tick);
     this.fitStage(); this.finTick(ix, now);
+    // 手（或滑鼠／手指）一開始互動，說明句就出現
+    if (!this.state.caption && CAPTIONS[this.state.got] && !ix.capOn && now - (ix.t0 || now) > 600 && ((ix.fromHand && ix.pt) || (ix.mouse && now - ix.mouse.t < 400))) { ix.capOn = true; this.setState({ caption: CAPTIONS[this.state.got] }); }
     if (this.state.gestOn) this.ensureGest();
     const dt = Math.min(0.05, (now - ix.last) / 1000); ix.last = now;
     const v = this.videoRef.current, W = window.innerWidth, H = window.innerHeight;
@@ -2659,7 +2662,7 @@ class Component extends DCLogic {
     if (ix.vel > 0.05) this.engage();
     const flow = M.auto + ix.vel * M.speed;
     ix.phase = (((ix.phase - flow * dt) % TAU) + TAU) % TAU; ix.travel += ix.vel * M.speed * dt;
-    if (ix.travel >= TAU && !this.state.caption) { this.setState({ caption: CAPTIONS[13] }); this.finish(); }
+    if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     // 背景
     g.fillStyle = '#FFFFFF'; g.fillRect(F.X(0), F.Y(0), 8000 * k, 4500 * k);
     // 星塵：從環的中心深處飛向觀者，越近越大、越淡出畫面（無限延伸的空間感）
@@ -2727,7 +2730,7 @@ class Component extends DCLogic {
     // 環本身不動；字像輸送帶一樣沿著固定的莫比烏斯環軌道一直流動（前景由左往右），手指繞圈會流得更快
     const flow = I13.auto + ix.vel * I13.speed;
     ix.phase = (((ix.phase - flow * dt) % T4) + T4) % T4; ix.travel += ix.vel * I13.speed * dt;
-    if (ix.travel >= TAU && !this.state.caption) { this.setState({ caption: CAPTIONS[13] }); this.finish(); }
+    if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     // 宇宙無限：同一個環一層套一層往中心無限延伸，整組慢慢往外擴（最外圈淡出、最中心又生出新的一圈），手繞得越快擴得越快
     ix.zp = (ix.zp || 0) + dt * (I13.zoom + ix.vel * 0.02);
     const frac = ix.zp % 1, Rr = I13.ratio, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -2914,7 +2917,7 @@ void main() {
     if (ix.vel < 0.004 && !moving) ix.vel = 0;
     if (ix.vel > 0.05) this.engage();
     ix.pen = (ix.pen || 0) + (P13.auto + ix.vel * P13.speed) * dt; ix.travel += ix.vel * 0.45 * dt;
-    if (ix.travel >= TAU && !this.state.caption) { this.setState({ caption: CAPTIONS[13] }); this.finish(); }
+    if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     // 三角形
     g.globalAlpha = 1; g.lineJoin = 'round'; g.strokeStyle = '#000000'; g.lineWidth = Math.max(1, P13.line * k);
     G.faces.forEach((f) => {
@@ -2949,7 +2952,7 @@ void main() {
     if (ix.vel < 0.004 && !moving) ix.vel = 0;
     if (ix.vel > 0.05) this.engage();
     ix.pen = ((ix.pen || 0) + (Q.auto + ix.vel * Q.speed) * dt) % (TAU * 2); ix.travel += ix.vel * 0.45 * dt;
-    if (ix.travel >= TAU && !this.state.caption) { this.setState({ caption: CAPTIONS[13] }); this.finish(); }
+    if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     // 字的圖（白、黑各一張，疊出灰階）
     const SP = 256, EM = 200;
     if (!this._s13spr) this._s13spr = {};
@@ -3122,7 +3125,7 @@ void main() {
     if (ix.vel < 0.004 && !moving) ix.vel = 0;
     if (ix.vel > 0.05) this.engage();
     ix.pen = ((ix.pen || 0) + (Q.auto + ix.vel * Q.speed) * dt) % 1000; ix.travel += ix.vel * 0.45 * dt;
-    if (ix.travel >= TAU && !this.state.caption) { this.setState({ caption: CAPTIONS[13] }); this.finish(); }
+    if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     // 畫布大小與 16:9 版面
     const rc = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(rc.width * dpr), H = Math.round(rc.height * dpr);
     if (!W || !H) return;
@@ -3199,7 +3202,7 @@ void main() {
     if (ix.vel < 0.004 && !moving) ix.vel = 0;
     if (ix.vel > 0.05) this.engage();
     ix.travel += ix.vel * I13.speed * dt;
-    if (ix.travel >= TAU && !this.state.caption) { this.setState({ caption: CAPTIONS[13] }); this.finish(); }
+    if (ix.travel >= TAU && !this.state.ixDone) this.finish();
     ix.spin += (I13G.spin + ix.vel * 0.22) * dt; ix.flow += (I13G.flow + ix.vel * I13.speed * 0.03) * dt;
     const T = now / 1000;
     const mul = (A, B) => { const o = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) o[c * 3 + r] = A[r] * B[c * 3] + A[3 + r] * B[c * 3 + 1] + A[6 + r] * B[c * 3 + 2]; return o; };
@@ -3475,7 +3478,7 @@ void main() {
     const pt = ix.pt && (ix.fromHand || ix.pressed) ? F.toC(ix.pt.x, ix.pt.y) : null;
     const size = (i) => { const m = im[i + 1]; return Math.max(m.naturalWidth, m.naturalHeight); };
     const freeSlot = (i, x, y, lim) => { let best = -1, bd = lim; P.forEach((q, s2) => { if (q.g !== P[i].g || (ix.slots[s2] !== -1 && ix.slots[s2] !== i)) return; const d = Math.hypot(x - HP[s2][0], y - HP[s2][1]); if (d < bd) { bd = d; best = s2; } }); return best; };
-    const dock = (i, slot) => { const st = ix.pcs[i]; st.mode = 'dock'; st.slot = slot; ix.slots[slot] = i; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; ix.grab = -1; ix.ever.add(i); if (ix.ever.size >= Math.min(P.length, I17.need) && !this.state.caption) { this.setState({ caption: CAPTIONS[17] }); clearTimeout(this._capT); this._capT = setTimeout(() => { if (this._ix === ix) this.finish(); }, 1800); } this.playTick && this.playTick(); };
+    const dock = (i, slot) => { const st = ix.pcs[i]; st.mode = 'dock'; st.slot = slot; ix.slots[slot] = i; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; ix.grab = -1; ix.ever.add(i); if (ix.ever.size >= Math.min(P.length, I17.need) && !ix.finQ) { ix.finQ = true; this.finish(); } this.playTick && this.playTick(); };
     const sendBack = (i) => { const st = ix.pcs[i]; if (st.slot >= 0) ix.slots[st.slot] = -1; st.slot = -1; st.mode = 'back'; st.from = { x: st.x, y: st.y, r: st.r }; st.t0 = T; if (ix.grab === i) ix.grab = -1; };
     // ---- 抓取
     if (ix.grab < 0) {
@@ -3990,9 +3993,12 @@ void main() {
       // 完成：穿過「非相」、看見完整的「即見如來」後，再縮小回到全景 → 下方出現說明句與完整解析
       if (!ix.sawAll && cam.z > P + LAY[4].d - 0.02) {
         const H = R.height / W, box = (Lr) => { const rel = P + Lr.d - cam.z, k0 = (P + Lr.d) / P, sR = P / rel, cxw = 0.5 + (Lr.x + Lr.w / 2 - 0.5) * k0, cyw = C0 + (Lr.y + Lr.h / 2 - C0) * k0, sx = 0.5 + (cxw - 0.5 - cam.x) * sR, sy = C0 + (cyw - C0 - cam.y) * sR, hw = Lr.w * k0 * sR / 2, hh = Lr.h * k0 * sR / 2; return sx - hw > -0.02 && sx + hw < 1.02 && sy - hh > -0.03 && sy + hh < H + 0.03; };
-        if (box(LAY[5]) && box(LAY[6])) ix.sawAll = true;
+        if ((box(LAY[5]) && box(LAY[6])) || (mob && cam.z > P + LAY[5].d * 0.12)) { ix.sawAll = true; ix.sawT = now; } // 手機：穿過「非相」看到「即見如來」就算（不必完全對準在畫面內）
       }
-      if (ix.sawAll && cam.z < 0.08 && !this.state.caption) { this.setState({ caption: CAPTIONS[11] }); this.finish(); }
+      // 看完後：自己縮回來也可以；停在裡面超過 I11_RET 秒，就自動慢慢縮回全景
+      if (ix.sawAll && !ix.ret && cam.z > 0.08 && now - ix.sawT > I11_RET * 1000) ix.ret = { t0: now, x: cam.x, y: cam.y, z: cam.z };
+      if (ix.ret) { const k = Math.min(1, (now - ix.ret.t0) / 2600), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; cam.x = ix.ret.x * (1 - e); cam.y = ix.ret.y * (1 - e); cam.z = ix.ret.z * (1 - e); ix.tz = cam.z; ix.tx = cam.x; }
+      if (ix.sawAll && cam.z < 0.08 && !this.state.ixDone) this.finish();
     }
     // 依鏡頭位置投影每一層（越近越大、越靠近鏡頭越淡，穿過後隱藏）
     const kids = box.children;
